@@ -5,6 +5,7 @@ namespace Diwan\Auth;
 
 use Diwan\Database\Database;
 use Diwan\Support\Crypto;
+use Diwan\Support\Logger;
 use PDO;
 
 /**
@@ -24,7 +25,10 @@ use PDO;
 final class Session
 {
     private const COOKIE_NAME = 'diwan_session';
+    /** Absolute lifetime from sign-in, however active the session is. */
     private const TTL_DAYS = 30;
+    /** Idle lifetime: unused this long, the session ends. Renewed at most once a day. */
+    private const IDLE_DAYS = 7;
     private const APP_TOKEN_TTL_SECONDS = 3600;
 
     /**
@@ -36,10 +40,22 @@ final class Session
      */
     public static function start(int $customerId, ?int $epoch = null): void
     {
-        $expires = time() + self::TTL_DAYS * 86400;
-        $epoch ??= self::epochFor($customerId);
-        $payload = $customerId . '.' . $epoch . '.' . $expires;
+        self::issue($customerId, $epoch ?? self::epochFor($customerId), time());
+    }
+
+    /**
+     * Cookie shape since 2026-11: id.epoch.started.expires.signature, where
+     * `expires` is the idle deadline, never later than started + TTL_DAYS.
+     */
+    private static function issue(int $customerId, int $epoch, int $started): void
+    {
+        $expires = min(time() + self::IDLE_DAYS * 86400, $started + self::TTL_DAYS * 86400);
+        $payload = $customerId . '.' . $epoch . '.' . $started . '.' . $expires;
         $signature = Crypto::hmac($payload);
+        $_COOKIE[self::COOKIE_NAME] = $payload . '.' . $signature;
+        if (headers_sent()) {
+            return;
+        }
 
         setcookie(self::COOKIE_NAME, $payload . '.' . $signature, [
             'expires'  => $expires,
@@ -56,34 +72,62 @@ final class Session
         ]);
     }
 
-    /** Returns the logged-in customer's id, or null if there is no valid session. */
+    /**
+     * Returns the logged-in customer's id, or null if there is no valid
+     * session — or if this is a state-changing request that did not come from
+     * this site's own scripts (see isSameSiteScript()).
+     */
     public static function customerId(): ?int
     {
         $value = (string) ($_COOKIE[self::COOKIE_NAME] ?? '');
         $parts = explode('.', $value);
 
-        // 4 parts since migration 004 (id.epoch.expires.signature). Cookies in
-        // the old 3-part shape were minted by the magic-link flow before the
-        // epoch existed; they are rejected rather than honoured, so the
-        // revocation guarantee has no hole to slip through. The cost is that
-        // anyone holding one signs in again — with one real account on the
-        // system when this shipped, that is not a migration worth building.
-        if (count($parts) !== 4) {
+        // 5 parts since 2026-11 (id.epoch.started.expires.signature). Older
+        // shapes (4-part, no idle deadline; 3-part, no epoch) are rejected, so
+        // their holders sign in once more rather than keep an unbounded session.
+        if (count($parts) !== 5) {
             return null;
         }
-        [$id, $epoch, $expires, $signature] = $parts;
+        [$id, $epoch, $started, $expires, $signature] = $parts;
 
-        $expected = Crypto::hmac($id . '.' . $epoch . '.' . $expires);
+        $expected = Crypto::hmac($id . '.' . $epoch . '.' . $started . '.' . $expires);
         if (!hash_equals($expected, $signature)) {
             return null;
         }
-        if ((int) $expires < time()) {
+        if ((int) $expires < time() || (int) $started + self::TTL_DAYS * 86400 < time()) {
             return null;
         }
         if ((int) $epoch !== self::epochFor((int) $id)) {
-            return null;   // password was reset after this cookie was issued
+            return null;   // password reset or sign-out after this cookie was issued
+        }
+        if (!self::isSameSiteScript()) {
+            Logger::warning('Session refused for a cross-site or scriptless write', ['customer_id' => (int) $id]);
+            return null;
+        }
+        // Idle renewal, at most once a day so most responses carry no Set-Cookie.
+        if ((int) $expires - time() < (self::IDLE_DAYS - 1) * 86400) {
+            self::issue((int) $id, (int) $epoch, (int) $started);
         }
         return (int) $id;
+    }
+
+    /**
+     * CSRF guard for cookie-authenticated writes. A GET/HEAD passes. Anything
+     * else must carry X-Requested-With (a custom header, so a cross-site page
+     * cannot send it without a CORS preflight this API never grants) and, when
+     * the browser sends an Origin, it must be this host. api.js sets the header.
+     */
+    private static function isSameSiteScript(): bool
+    {
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        if ($method === 'GET' || $method === 'HEAD') {
+            return true;
+        }
+        if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === '') {
+            return false;
+        }
+        $origin = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+        return $origin === '' || preg_replace('#^https?://#', '', $origin) === ($_SERVER['HTTP_HOST'] ?? '');
     }
 
     /**

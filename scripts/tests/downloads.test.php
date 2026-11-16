@@ -50,6 +50,15 @@ function deniedWith(int $status, callable $redeem, string $message): void
     throw new TestFailure("{$message} — the download was allowed");
 }
 
+/** A test IP with no download attempts yet: TestKit::ip() is random and can repeat one a throttle test filled. */
+function freshIp(): string
+{
+    do {
+        $ip = TestKit::ip();
+    } while ((int) TestKit::scalar('SELECT COUNT(*) FROM download_attempts WHERE ip = :ip', ['ip' => $ip]) > 0);
+    return $ip;
+}
+
 /** The lookup hash of a random, almost certainly unissued key: one brute-force guess. */
 function guessHash(): string
 {
@@ -113,17 +122,17 @@ return [
 
     'link requests are limited to 10 per IP per hour' => static function (): void {
         $service = new DownloadService();
-        $ip = TestKit::ip();
+        $ip = freshIp();
         for ($i = 0; $i < 10; $i++) {
             TestKit::check($service->allowAttempt($ip, guessHash()), "attempt " . ($i + 1) . ' allowed');
         }
         TestKit::check(!$service->allowAttempt($ip, guessHash()), 'the 11th is refused');
-        TestKit::check($service->allowAttempt(TestKit::ip(), guessHash()), 'another IP is unaffected');
+        TestKit::check($service->allowAttempt(freshIp(), guessHash()), 'another IP is unaffected');
     },
 
     '50 rapid guesses from one IP: only the first 10 get through' => static function (): void {
         $service = new DownloadService();
-        $ip = TestKit::ip();
+        $ip = freshIp();
         $allowed = 0;
         for ($i = 0; $i < 50; $i++) {
             $allowed += $service->allowAttempt($ip, guessHash()) ? 1 : 0;
@@ -133,7 +142,7 @@ return [
 
     'past the hourly limit, an IP is capped at 30 a day' => static function (): void {
         $service = new DownloadService();
-        $ip = TestKit::ip();
+        $ip = freshIp();
         for ($i = 0; $i < 29; $i++) {
             TestKit::exec(
                 'INSERT INTO download_attempts (ip, key_hash, attempted_at) VALUES (:ip, :k, DATE_SUB(NOW(), INTERVAL 3 HOUR))',
@@ -148,10 +157,10 @@ return [
         $service = new DownloadService();
         $key = guessHash();
         for ($i = 0; $i < 5; $i++) {
-            TestKit::check($service->allowAttempt(TestKit::ip(), $key), 'try ' . ($i + 1) . ' allowed');
+            TestKit::check($service->allowAttempt(freshIp(), $key), 'try ' . ($i + 1) . ' allowed');
         }
-        TestKit::check(!$service->allowAttempt(TestKit::ip(), $key), 'the 6th from a fresh IP is refused');
-        TestKit::check($service->allowAttempt(TestKit::ip(), guessHash()), 'another key is unaffected');
+        TestKit::check(!$service->allowAttempt(freshIp(), $key), 'the 6th from a fresh IP is refused');
+        TestKit::check($service->allowAttempt(freshIp(), guessHash()), 'another key is unaffected');
     },
 
     'new keys carry 128 random bits, and a legacy 64-bit key still downloads' => static function (): void {

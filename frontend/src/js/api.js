@@ -13,7 +13,9 @@
   }
 
   // Sent with every request — the admin panel sets its CSRF token here.
-  const extraHeaders = {};
+  // X-Requested-With is the customer session's CSRF guard (Session::customerId):
+  // a cross-site page cannot send a custom header without a CORS preflight.
+  const extraHeaders = { 'X-Requested-With': 'XMLHttpRequest' };
 
   // Never rejects for an HTTP error status: callers branch on `ok`/`status`.
   // Rejects only when the server could not be reached at all.

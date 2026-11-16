@@ -11,9 +11,10 @@ use Diwan\Database\Database;
 use Diwan\Support\Crypto;
 
 /** A session cookie value built the way Session::start() builds one. */
-function cookieFor(int $customerId, int $epoch, int $expires): string
+function cookieFor(int $customerId, int $epoch, int $expires, ?int $started = null): string
 {
-    $payload = "{$customerId}.{$epoch}.{$expires}";
+    $started ??= time();
+    $payload = "{$customerId}.{$epoch}.{$started}.{$expires}";
     return $payload . '.' . Crypto::hmac($payload);
 }
 
@@ -54,6 +55,50 @@ return [
         TestKit::same(null, sessionFrom(cookieFor($id, epochOf($id), time() - 1)), 'expired');
         TestKit::same(null, sessionFrom('garbage'), 'malformed');
         TestKit::same(null, sessionFrom(''), 'empty');
+        $legacy = "{$id}." . epochOf($id) . '.' . (time() + 3600);
+        TestKit::same(null, sessionFrom($legacy . '.' . Crypto::hmac($legacy)), 'the pre-idle 4-part shape');
+    },
+
+    'a session ends after 7 idle days and 30 days in all; use renews it within those' => static function (): void {
+        $id = TestKit::customer();
+        $epoch = epochOf($id);
+        TestKit::same(null, sessionFrom(cookieFor($id, $epoch, time() - 1, time() - 8 * 86400)), 'idle deadline passed');
+        TestKit::same(null, sessionFrom(cookieFor($id, $epoch, time() + 3600, time() - 31 * 86400)), 'past 30 days, even inside the idle window');
+
+        // Two days into the idle window: a request renews it, keeping the start.
+        $started = time() - 10 * 86400;
+        $_COOKIE['diwan_session'] = cookieFor($id, $epoch, time() + 5 * 86400, $started);
+        try {
+            TestKit::same($id, Session::customerId(), 'still valid');
+            [, , $keptStart, $renewed] = explode('.', $_COOKIE['diwan_session']);
+            TestKit::same($started, (int) $keptStart, 'the start is kept');
+            TestKit::check((int) $renewed >= time() + 7 * 86400 - 5, 'idle deadline pushed to 7 days');
+            TestKit::same($id, Session::customerId(), 'the renewed cookie is valid');
+        } finally {
+            unset($_COOKIE['diwan_session']);
+        }
+    },
+
+    'a cookie write must come from the site\'s own script and origin' => static function (): void {
+        $id = TestKit::customer();
+        $cookie = cookieFor($id, epochOf($id), time() + 3600);
+        $server = $_SERVER;
+        try {
+            $_SERVER['REQUEST_METHOD'] = 'POST';
+            $_SERVER['HTTP_HOST'] = 'shop.tests.invalid';
+            TestKit::same(null, sessionFrom($cookie), 'no X-Requested-With');
+            $_SERVER['HTTP_X_REQUESTED_WITH'] = 'XMLHttpRequest';
+            TestKit::same($id, sessionFrom($cookie), 'same-site script');
+            $_SERVER['HTTP_ORIGIN'] = 'https://shop.tests.invalid';
+            TestKit::same($id, sessionFrom($cookie), 'matching Origin');
+            $_SERVER['HTTP_ORIGIN'] = 'https://evil.tests.invalid';
+            TestKit::same(null, sessionFrom($cookie), 'foreign Origin');
+            $_SERVER['REQUEST_METHOD'] = 'GET';
+            unset($_SERVER['HTTP_X_REQUESTED_WITH']);
+            TestKit::same($id, sessionFrom($cookie), 'reads need neither');
+        } finally {
+            $_SERVER = $server;
+        }
     },
 
     'revokeAll ends every existing session and app token' => static function (): void {

@@ -35,6 +35,8 @@ final class Client
 {
     private string $jar;
     public array $headers = [];
+    /** Send X-Requested-With, as api.js does; false acts like a cross-site form. */
+    public bool $script = true;
 
     public function __construct(private string $base)
     {
@@ -46,6 +48,9 @@ final class Client
     {
         $ch = curl_init($this->base . $path);
         $headers = $this->headers;
+        if ($this->script) {
+            $headers[] = 'X-Requested-With: XMLHttpRequest';
+        }
         if ($body !== null) {
             $headers[] = 'Content-Type: application/json';
         }
@@ -61,6 +66,14 @@ final class Client
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
         return [$status, json_decode($raw, true) ?? ['raw' => $raw]];
+    }
+
+    /** A second client holding a copy of this one's cookies, as a stolen cookie would be. */
+    public function copy(): self
+    {
+        $copy = new self($this->base);
+        copy($this->jar, $copy->jar);
+        return $copy;
     }
 
     /** @return array{0:int, 1:string, 2:string} status, body, content type */
@@ -330,6 +343,22 @@ try {
         TestKit::same('license_inactive', expectStatus(403, $pos->call('GET', '/api/pos-sync-pull.php?since=0'), 'counter sync')['code'], 'sync stops too');
         expectStatus(200, $adminClient->call('POST', '/api/admin-logout.php', []), 'sign out');
         expectStatus(401, $adminClient->call('GET', '/api/admin-session.php'), 'session gone');
+    });
+
+    step('customer writes need the site\'s own script; sign-out revokes even a copied cookie', static function () use ($customer): void {
+        $customer->headers = [];
+        $customer->script = false;
+        expectStatus(401, $customer->call('POST', '/api/license-requests.php', ['plan' => 'advance']), 'a cross-site form post');
+        $customer->script = true;
+        $customer->headers = ['Origin: https://evil.tests.invalid'];
+        expectStatus(401, $customer->call('POST', '/api/license-requests.php', ['plan' => 'advance']), 'a script on another origin');
+        $customer->headers = [];
+        expectStatus(200, $customer->call('GET', '/api/dashboard-data.php'), 'reads still work');
+        $stolen = $customer->copy();
+        expectStatus(200, $stolen->call('GET', '/api/dashboard-data.php'), 'the copy works before sign-out');
+        expectStatus(200, $customer->call('POST', '/api/logout.php', []), 'sign out');
+        expectStatus(401, $customer->call('GET', '/api/dashboard-data.php'), 'signed out');
+        expectStatus(401, $stolen->call('GET', '/api/dashboard-data.php'), 'the copied cookie is dead too');
     });
 } finally {
     TestKit::cleanup();
