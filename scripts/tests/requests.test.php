@@ -59,7 +59,7 @@ return [
 
         $first = $service->approve((int) $request['id'], $admin);
         TestKit::same('issued', $first['mode'], 'new licence');
-        TestKit::check(preg_match('/^DIWAN-[0-9A-F]{4}(-[0-9A-F]{4}){3}$/', (string) $first['license_key']) === 1, 'key returned once, well formed');
+        TestKit::check(preg_match('/^DIWAN-[0-9A-F]{4}(-[0-9A-F]{4}){7}$/', (string) $first['license_key']) === 1, 'key returned once, well formed');
         $again = $service->approve((int) $request['id'], $admin);
         TestKit::check($again['already'] && $again['license_key'] === null, 'second approval is a no-op without the key');
         TestKit::same($first['license_id'], $again['license_id'], 'same licence');

@@ -50,6 +50,12 @@ function deniedWith(int $status, callable $redeem, string $message): void
     throw new TestFailure("{$message} — the download was allowed");
 }
 
+/** The lookup hash of a random, almost certainly unissued key: one brute-force guess. */
+function guessHash(): string
+{
+    return (new Diwan\License\LicenseService())->lookupHash('DIWAN-' . strtoupper(bin2hex(random_bytes(16))));
+}
+
 return [
     'a token redeems to the installer once, and counts the download' => static function (): void {
         [$licenseId, $token] = issuedDownload();
@@ -109,10 +115,62 @@ return [
         $service = new DownloadService();
         $ip = TestKit::ip();
         for ($i = 0; $i < 10; $i++) {
-            TestKit::check($service->allowAttempt($ip), "attempt " . ($i + 1) . ' allowed');
+            TestKit::check($service->allowAttempt($ip, guessHash()), "attempt " . ($i + 1) . ' allowed');
         }
-        TestKit::check(!$service->allowAttempt($ip), 'the 11th is refused');
-        TestKit::check($service->allowAttempt(TestKit::ip()), 'another IP is unaffected');
+        TestKit::check(!$service->allowAttempt($ip, guessHash()), 'the 11th is refused');
+        TestKit::check($service->allowAttempt(TestKit::ip(), guessHash()), 'another IP is unaffected');
+    },
+
+    '50 rapid guesses from one IP: only the first 10 get through' => static function (): void {
+        $service = new DownloadService();
+        $ip = TestKit::ip();
+        $allowed = 0;
+        for ($i = 0; $i < 50; $i++) {
+            $allowed += $service->allowAttempt($ip, guessHash()) ? 1 : 0;
+        }
+        TestKit::same(10, $allowed, 'allowed of 50');
+    },
+
+    'past the hourly limit, an IP is capped at 30 a day' => static function (): void {
+        $service = new DownloadService();
+        $ip = TestKit::ip();
+        for ($i = 0; $i < 29; $i++) {
+            TestKit::exec(
+                'INSERT INTO download_attempts (ip, key_hash, attempted_at) VALUES (:ip, :k, DATE_SUB(NOW(), INTERVAL 3 HOUR))',
+                ['ip' => $ip, 'k' => guessHash()]
+            );
+        }
+        TestKit::check($service->allowAttempt($ip, guessHash()), 'the 30th of the day is allowed');
+        TestKit::check(!$service->allowAttempt($ip, guessHash()), 'the 31st is refused, though the hour is quiet');
+    },
+
+    'one key is limited to 5 tries in 15 minutes, across IPs' => static function (): void {
+        $service = new DownloadService();
+        $key = guessHash();
+        for ($i = 0; $i < 5; $i++) {
+            TestKit::check($service->allowAttempt(TestKit::ip(), $key), 'try ' . ($i + 1) . ' allowed');
+        }
+        TestKit::check(!$service->allowAttempt(TestKit::ip(), $key), 'the 6th from a fresh IP is refused');
+        TestKit::check($service->allowAttempt(TestKit::ip(), guessHash()), 'another key is unaffected');
+    },
+
+    'new keys carry 128 random bits, and a legacy 64-bit key still downloads' => static function (): void {
+        $customer = TestKit::customer();
+        [, $key] = TestKit::paidLicense($customer);
+        TestKit::check(preg_match('/^DIWAN(-[0-9A-F]{4}){8}$/', $key) === 1, "new key shape: 8 groups");
+
+        // Newest of all, so no other test's deliberately broken release is picked.
+        TestKit::exec('UPDATE releases SET released_at = DATE_ADD(NOW(), INTERVAL 2 DAY) WHERE id = :id', ['id' => fixtureRelease()]);
+        $legacy ='DIWAN-' . implode('-', array_map(static fn () => strtoupper(bin2hex(random_bytes(2))), range(1, 4)));
+        $licenses = new Diwan\License\LicenseService();
+        TestKit::exec(
+            'UPDATE licenses SET license_key_hash = :h WHERE customer_id = :c',
+            ['h' => $licenses->lookupHash($legacy), 'c' => $customer]
+        );
+        $license = $licenses->findActive(strtolower($legacy));
+        TestKit::check($license !== null, 'legacy key found, as typed in lower case');
+        $issued = (new DownloadService())->issueToken($license, 'windows', TestKit::ip());
+        TestKit::same('installer bytes', file_get_contents((new DownloadService())->redeem($issued['token'], TestKit::ip())['path']), 'served');
     },
 
     'a requested build wins, with the platform-wide build as fallback' => static function (): void {
