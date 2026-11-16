@@ -7,6 +7,7 @@ use Diwan\Database\Database;
 use Diwan\License\LicenseService;
 use Diwan\Support\DeviceInput;
 use Diwan\Support\Logger;
+use Diwan\Support\UserFacingException;
 use PDO;
 
 final class SyncService
@@ -36,7 +37,7 @@ final class SyncService
         $license = (new LicenseService())->findLicenseForDevice($rawKey, $fpHash);
 
         if (!$license) {
-            throw new \RuntimeException('Invalid or unactivated licence key for this device.');
+            throw new UserFacingException('Invalid or unactivated licence key for this device.');
         }
 
         // Only the licence decides whose dashboard this is. The client's
@@ -44,7 +45,7 @@ final class SyncService
         // let any activated device write into any customer's records.
         $customerId = $license['customer_id'];
         if ($customerId === null) {
-            throw new \RuntimeException('This licence is not associated with a customer account.');
+            throw new UserFacingException('This licence is not associated with a customer account.');
         }
 
         $pdo = Database::pdo();

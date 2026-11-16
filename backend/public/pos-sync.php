@@ -22,6 +22,7 @@ require __DIR__ . '/_bootstrap.php';
 use Diwan\Support\DeviceInput;
 use Diwan\Support\Http;
 use Diwan\Support\Logger;
+use Diwan\Support\UserFacingException;
 use Diwan\Sync\SyncService;
 
 Http::requireMethod('POST');
@@ -44,7 +45,11 @@ try {
     $service = new SyncService();
     $result = $service->sync($key, $fingerprint, $hint, $sales, $dailySummaries, $claimedCustomerId, $records);
     Http::json($result);
-} catch (\Throwable $e) {
-    Logger::warning('POS sync failed', ['error' => $e->getMessage()]);
+} catch (UserFacingException $e) {
+    Logger::warning('POS sync refused', ['error' => $e->getMessage()]);
     Http::fail($e->getMessage(), 403);
+} catch (\Throwable $e) {
+    // A driver message can name the DB host or a table: log it, never return it.
+    Logger::exception('POS sync failed', $e);
+    Http::fail('Sync failed. Please try again later.', 500);
 }

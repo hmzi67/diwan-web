@@ -80,9 +80,10 @@ final class OwnerWorkspace
                 return new self($business['id'], $business['licence_active']);
             }
         }
-        throw new UserFacingException($requested === null
-            ? 'Connect a counter to your business first: Settings → Licence & Sync → Business & counters in the POS.'
-            : 'That business is not on this account.');
+        // Someone else's business and one that does not exist answer alike: 404.
+        throw $requested === null
+            ? new UserFacingException('Connect a counter to your business first: Settings → Licence & Sync → Business & counters in the POS.')
+            : new UserFacingException('That business is not on this account.', 404);
     }
 
     /** Businesses whose data exists: a counter has finished uploading or loading it. */

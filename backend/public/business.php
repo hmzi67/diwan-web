@@ -59,7 +59,7 @@ try {
         default     => throw new UserFacingException('Unknown view.'),
     });
 } catch (UserFacingException $e) {
-    Http::fail($e->getMessage(), 422);
+    Http::fail($e->getMessage(), $e->getCode() === 404 ? 404 : 422);
 } catch (Throwable $e) {
     Logger::error('business.php: ' . $e->getMessage());
     Http::fail('Something went wrong. Please try again.', 500);
