@@ -40,12 +40,12 @@ if ($key === '') {
 
 // --- Rate limit: every attempt counts, valid or not ------------------------
 $downloads = new DownloadService();
-if (!$downloads->allowAttempt($ip)) {
-    Http::fail('Too many attempts. Please try again in an hour.', 429);
+$licenses  = new LicenseService();
+if (!$downloads->allowAttempt($ip, $licenses->lookupHash($key))) {
+    Http::fail('Too many attempts. Please try again later.', 429);
 }
 
 // --- Verify the licence ----------------------------------------------------
-$licenses = new LicenseService();
 $license  = $licenses->findActive($key);
 
 if ($license === null) {

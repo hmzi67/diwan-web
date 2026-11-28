@@ -35,6 +35,8 @@ final class Client
 {
     private string $jar;
     public array $headers = [];
+    /** Send X-Requested-With, as api.js does; false acts like a cross-site form. */
+    public bool $script = true;
 
     public function __construct(private string $base)
     {
@@ -46,6 +48,9 @@ final class Client
     {
         $ch = curl_init($this->base . $path);
         $headers = $this->headers;
+        if ($this->script) {
+            $headers[] = 'X-Requested-With: XMLHttpRequest';
+        }
         if ($body !== null) {
             $headers[] = 'Content-Type: application/json';
         }
@@ -61,6 +66,14 @@ final class Client
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
         return [$status, json_decode($raw, true) ?? ['raw' => $raw]];
+    }
+
+    /** A second client holding a copy of this one's cookies, as a stolen cookie would be. */
+    public function copy(): self
+    {
+        $copy = new self($this->base);
+        copy($this->jar, $copy->jar);
+        return $copy;
     }
 
     /** @return array{0:int, 1:string, 2:string} status, body, content type */
@@ -253,6 +266,75 @@ try {
         @rmdir($dir);
     });
 
+    step('two tenants: B cannot read or change any of A\'s records by swapping in A\'s ids, on the web or from a counter', static function () use ($base, $pos, $email, $requestId): void {
+        // Tenant A is everything above. Tenant B: own account, licence, counter and business.
+        $emailB = TestKit::email();
+        TestKit::exec('INSERT INTO customers (email, password_hash, password_set_at, email_verified_at, created_at)
+                       VALUES (:e, :h, NOW(), NOW(), NOW())', ['e' => $emailB, 'h' => PasswordService::hash('tenant b password')]);
+        $customerB = (int) TestKit::scalar('SELECT id FROM customers WHERE email = :e', ['e' => $emailB]);
+        [, $keyB] = TestKit::paidLicense($customerB);
+        $fpB = bin2hex(random_bytes(32));
+        $webB = new Client($base);
+        $posB = new Client($base);
+        expectStatus(200, $webB->call('POST', '/api/sign-in.php', ['email' => $emailB, 'password' => 'tenant b password']), 'B signs in');
+        expectStatus(200, $posB->call('POST', '/api/activate-license.php', ['license_key' => $keyB, 'machine_fingerprint' => $fpB]), 'B activates');
+        $reg = expectStatus(200, $posB->call('POST', '/api/pos-terminal-register.php', [
+            'license_key' => $keyB, 'machine_fingerprint' => $fpB, 'install_id' => 'bbbbbbbb00000001', 'terminal_name' => 'B counter',
+        ]), 'B registers a counter');
+        $posB->headers = ['X-Terminal-Token: ' . $reg['token']];
+        expectStatus(200, $posB->call('POST', '/api/pos-workspace.php', ['action' => 'claim_seed']), 'B claims its first upload');
+        expectStatus(200, $posB->call('POST', '/api/pos-sync-push.php', [
+            'changes' => [['id' => 1, 'entity' => 'items', 'gid' => 'bbbbbbbb00000001:1', 'op' => 'upsert', 'data' => ['name' => 'B Coffee', 'price_minor' => 200]]],
+            'stock' => [], 'releases' => [],
+        ]), 'B seeds');
+        expectStatus(200, $posB->call('POST', '/api/pos-workspace.php', ['action' => 'complete_seed']), 'B finishes its upload');
+
+        $bizA = (int) TestKit::scalar('SELECT b.id FROM businesses b JOIN licenses l ON l.id = b.license_id WHERE l.customer_email = :e', ['e' => $email]);
+        $bizB = (int) $reg['business']['id'];
+        $licenseA = (int) TestKit::scalar('SELECT id FROM licenses WHERE customer_email = :e', ['e' => $email]);
+        $customerA = (int) TestKit::scalar('SELECT id FROM customers WHERE email = :e', ['e' => $email]);
+        TestKit::check($bizA > 0 && $bizA !== $bizB, 'two businesses');
+
+        // Web dashboard, B's session, A's ids: 404 for reads and writes alike.
+        foreach (["view=records&entities=items&business={$bizA}", "view=sales&from=2000-01-01&to=2100-01-01&business={$bizA}", "view=context&business={$bizA}", "view=head&business={$bizA}"] as $query) {
+            expectStatus(404, $webB->call('GET', "/api/business.php?{$query}"), "B reads A: {$query}");
+        }
+        expectStatus(404, $webB->call('POST', '/api/business.php', ['business' => $bizA, 'action' => 'delete', 'entity' => 'items', 'gid' => 'abcdef0123456789:1', 'request_id' => 'xb000001']), 'B deletes in A');
+        expectStatus(404, $webB->call('POST', '/api/business.php', ['business' => $bizA, 'action' => 'save', 'entity' => 'items', 'request_id' => 'xb000002', 'data' => ['name' => 'Injected']]), 'B saves into A');
+        expectStatus(404, $webB->call('POST', '/api/license-requests.php', ['action' => 'cancel', 'id' => $requestId]), "B cancels A's plan request");
+        expectStatus(404, $webB->call('POST', '/api/resend-license-email.php', ['license_id' => $licenseA]), "B resends A's key");
+        $own = expectStatus(200, $webB->call('GET', '/api/business.php?view=records&entities=items'), 'B reads its own');
+        TestKit::same(['B Coffee'], array_values(array_map(static fn ($r) => $r['name'], $own['records']['items'] ?? [])), "B sees only B's items");
+        $dash = expectStatus(200, $webB->call('GET', '/api/dashboard-data.php?customer_id=' . $customerA), 'B dashboard with A\'s id');
+        TestKit::same($customerB, (int) $dash['customer_id'], 'the session, not the query, picks the account');
+        TestKit::same(1, count($dash['orders']), "only B's own order");
+
+        // Counters: B's token with A's business and customer ids in the body.
+        $push = expectStatus(200, $posB->call('POST', '/api/pos-sync-push.php', [
+            'business_id' => $bizA, 'customer_id' => $customerA,
+            'changes' => [['id' => 2, 'entity' => 'items', 'gid' => 'bbbbbbbb00000001:2', 'op' => 'upsert', 'data' => ['name' => 'Injected', 'price_minor' => 1]]],
+            'stock' => [['key' => 'd:bbbbbbbb00000001:9', 'item_gid' => 'abcdef0123456789:1', 'qty' => -5]], 'releases' => [],
+        ]), 'B pushes naming A');
+        TestKit::same([2], $push['accepted'], 'accepted — into B');
+        TestKit::same(0, (int) TestKit::scalar("SELECT COUNT(*) FROM sync_rows WHERE business_id = :b AND data LIKE '%Injected%'", ['b' => $bizA]), "nothing landed in A");
+        $pullA = expectStatus(200, $pos->call('GET', '/api/pos-sync-pull.php?since=0&pending=0&error='), 'A pulls');
+        TestKit::check(!str_contains(json_encode($pullA), 'Injected') && !str_contains(json_encode($pullA), 'B Coffee'), "A's counter sees nothing of B");
+        TestKit::same(7.0, (float) $pullA['stock']['abcdef0123456789:1'], "A's stock untouched (10 - 3 reserved)");
+        $pullB = expectStatus(200, $posB->call('GET', '/api/pos-sync-pull.php?since=0&pending=0&error=&business_id=' . $bizA), 'B pulls naming A');
+        TestKit::check(!str_contains(json_encode($pullB), 'HTTP Tea'), "B's counter sees nothing of A");
+
+        // The legacy sync endpoint ignores a claimed customer id.
+        $legacy = expectStatus(200, $posB->call('POST', '/api/pos-sync.php', [
+            'license_key' => $keyB, 'machine_fingerprint' => $fpB, 'customer_id' => $customerA, 'sales' => [], 'daily_summaries' => [],
+        ]), 'legacy sync claiming A');
+        TestKit::same($customerB, (int) $legacy['customer_id'], 'the licence decides the account');
+
+        // No session or token at all: 401, never data.
+        $anon = new Client($base);
+        expectStatus(401, $anon->call('GET', "/api/business.php?view=records&entities=items&business={$bizA}"), 'anonymous business read');
+        expectStatus(401, $anon->call('GET', '/api/dashboard-data.php'), 'anonymous dashboard');
+    });
+
     step('a suspended licence reaches the device and stops its sync; sign-out ends the admin session', static function () use ($adminClient, $customer, $pos, &$key, $fingerprint, $email): void {
         $licenseId = (int) TestKit::scalar('SELECT id FROM licenses WHERE customer_email = :e', ['e' => $email]);
         expectStatus(200, $adminClient->call('POST', '/api/admin-licenses.php', ['id' => $licenseId, 'action' => 'suspend', 'reason' => 'HTTP flow']), 'suspend');
@@ -261,6 +343,22 @@ try {
         TestKit::same('license_inactive', expectStatus(403, $pos->call('GET', '/api/pos-sync-pull.php?since=0'), 'counter sync')['code'], 'sync stops too');
         expectStatus(200, $adminClient->call('POST', '/api/admin-logout.php', []), 'sign out');
         expectStatus(401, $adminClient->call('GET', '/api/admin-session.php'), 'session gone');
+    });
+
+    step('customer writes need the site\'s own script; sign-out revokes even a copied cookie', static function () use ($customer): void {
+        $customer->headers = [];
+        $customer->script = false;
+        expectStatus(401, $customer->call('POST', '/api/license-requests.php', ['plan' => 'advance']), 'a cross-site form post');
+        $customer->script = true;
+        $customer->headers = ['Origin: https://evil.tests.invalid'];
+        expectStatus(401, $customer->call('POST', '/api/license-requests.php', ['plan' => 'advance']), 'a script on another origin');
+        $customer->headers = [];
+        expectStatus(200, $customer->call('GET', '/api/dashboard-data.php'), 'reads still work');
+        $stolen = $customer->copy();
+        expectStatus(200, $stolen->call('GET', '/api/dashboard-data.php'), 'the copy works before sign-out');
+        expectStatus(200, $customer->call('POST', '/api/logout.php', []), 'sign out');
+        expectStatus(401, $customer->call('GET', '/api/dashboard-data.php'), 'signed out');
+        expectStatus(401, $stolen->call('GET', '/api/dashboard-data.php'), 'the copied cookie is dead too');
     });
 } finally {
     TestKit::cleanup();

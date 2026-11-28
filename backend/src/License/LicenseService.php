@@ -463,10 +463,15 @@ final class LicenseService
         return strtoupper(trim($key));
     }
 
+    /**
+     * DIWAN- plus 8 groups of 4 hex: 128 random bits. Keys issued before this
+     * had 4 groups (64 bits); they stay valid, since lookup is by hash of
+     * whatever was typed, and online guessing of either is rate limited.
+     */
     private function generateKey(): string
     {
         $groups = [];
-        for ($i = 0; $i < 4; $i++) {
+        for ($i = 0; $i < 8; $i++) {
             $groups[] = strtoupper(bin2hex(random_bytes(2)));
         }
         return self::PREFIX . '-' . implode('-', $groups);

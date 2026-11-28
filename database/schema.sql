@@ -412,9 +412,11 @@ CREATE TABLE IF NOT EXISTS webhook_events (
 CREATE TABLE IF NOT EXISTS download_attempts (
   id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   ip           VARCHAR(45)     NOT NULL,
+  key_hash     CHAR(64)        NULL COMMENT 'hash_hmac(sha256, normalised key, APP_KEY), as licenses.license_key_hash',
   attempted_at DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  KEY idx_attempts_ip_time (ip, attempted_at)
+  KEY idx_attempts_ip_time (ip, attempted_at),
+  KEY idx_attempts_key_time (key_hash, attempted_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------------------------------

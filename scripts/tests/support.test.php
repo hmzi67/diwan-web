@@ -33,6 +33,7 @@ return [
         }
         TestKit::same('[redacted]', $clean['nested']['api_key'], 'nested secret');
         TestKit::same('key DIWAN-[redacted] sent to [email]', $clean['nested']['reason'], 'free text');
+        TestKit::same(['reason' => 'got DIWAN-[redacted].'], Logger::redact(['reason' => 'got DIWAN-0A1B-2C3D-4E5F-6A7B-8C9D-0E1F-2A3B-4C5D.']), 'a 128-bit key in free text');
         TestKit::same(7, $clean['customer_id'], 'ordinary ids are kept');
         TestKit::same(true, $clean['passed'], '"passed" is not mistaken for a password');
     },

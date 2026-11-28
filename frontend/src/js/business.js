@@ -118,6 +118,7 @@
       { name: 'location_id', label: 'Location', type: 'select', options: options('locations') },
     ]),
     { name: 'counter_id', label: 'Kitchen counter', type: 'select', options: options('counters') },
+    { name: 'discount_percent', label: 'Discount %', type: 'qty', hint: 'Sold at this much off the price on every counter. 0 = none.' },
     { name: 'description', label: 'Description', type: 'textarea', wide: true },
     { ...STATUS },
   ];
@@ -175,7 +176,7 @@
     },
     'b-services': {
       title: 'Services', singular: 'Service', entity: 'items', load: ['items', ...ITEM_LOAD],
-      only: (r) => Number(r.is_service) === 1,
+      only: (r) => Number(r.is_service) === 1 && !Number(r.is_deal),
       newDefaults: { is_service: 1 },
       columns: [text('Name', (r) => r.name), text('Category', (r) => nameOf('categories', r.category_id)), moneyCol('Charge', (r) => r.price_minor), statusCol],
       fields: itemFields(true),

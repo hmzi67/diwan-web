@@ -26,11 +26,11 @@ final class Logger
 
     /**
      * Masked anywhere in free text, including exception messages: a full
-     * licence key (DIWAN-XXXX-XXXX-XXXX-XXXX) and email addresses (SMTP
-     * replies echo the recipient back).
+     * licence key (DIWAN- plus 4 groups for older keys, 8 since 2026-11) and
+     * email addresses (SMTP replies echo the recipient back).
      */
     private const SCRUB = [
-        '/\bDIWAN(-[0-9A-F]{4}){4}\b/i'          => 'DIWAN-[redacted]',
+        '/\bDIWAN(-[0-9A-F]{4}){4,8}\b/i'        => 'DIWAN-[redacted]',
         '/[^\s<>"\'@:]+@[^\s<>"\'@]+\.[a-z]{2,}/i' => '[email]',
     ];
 

@@ -43,8 +43,14 @@ final class DownloadService
         'android' => [],
     ];
 
-    /** Licence-key guesses allowed per IP per hour on issue-download.php. */
+    /**
+     * Licence-key attempts allowed on issue-download.php. Per IP the limit
+     * escalates: 10 an hour, and no more than 30 a day however they are spread.
+     * Per key, 5 in 15 minutes: repeated tries of one key from many IPs.
+     */
     private const MAX_ATTEMPTS_PER_HOUR = 10;
+    private const MAX_ATTEMPTS_PER_DAY  = 30;
+    private const MAX_ATTEMPTS_PER_KEY  = 5;
 
     /**
      * How long a single download LINK stays valid, in minutes. This governs the
@@ -79,24 +85,35 @@ final class DownloadService
     /**
      * Rate limit for issue-download.php, the obvious brute-force target:
      * every attempt counts, valid or not. Records this attempt when allowed.
+     * $keyHash is LicenseService::lookupHash() of the key presented.
      */
-    public function allowAttempt(string $ip): bool
+    public function allowAttempt(string $ip, string $keyHash): bool
     {
         $pdo = Database::pdo();
-        $pdo->prepare('DELETE FROM download_attempts WHERE attempted_at < DATE_SUB(NOW(), INTERVAL 1 HOUR)')->execute();
+        $pdo->prepare('DELETE FROM download_attempts WHERE attempted_at < DATE_SUB(NOW(), INTERVAL 1 DAY)')->execute();
 
         $count = $pdo->prepare(
-            'SELECT COUNT(*) FROM download_attempts
-              WHERE ip = :ip AND attempted_at > DATE_SUB(NOW(), INTERVAL 1 HOUR)'
+            'SELECT COALESCE(SUM(ip = :ip AND attempted_at > DATE_SUB(NOW(), INTERVAL 1 HOUR)), 0) AS ip_hour,
+                    COALESCE(SUM(ip = :ip2), 0) AS ip_day,
+                    COALESCE(SUM(key_hash = :key AND attempted_at > DATE_SUB(NOW(), INTERVAL 15 MINUTE)), 0) AS per_key
+               FROM download_attempts
+              WHERE attempted_at > DATE_SUB(NOW(), INTERVAL 1 DAY) AND (ip = :ip3 OR key_hash = :key2)'
         );
-        $count->execute(['ip' => $ip]);
-        if ((int) $count->fetchColumn() >= self::MAX_ATTEMPTS_PER_HOUR) {
-            Logger::warning('Download issue rate limited', ['ip' => $ip]);
+        $count->execute(['ip' => $ip, 'ip2' => $ip, 'ip3' => $ip, 'key' => $keyHash, 'key2' => $keyHash]);
+        $row = $count->fetch();
+        $limit = match (true) {
+            (int) $row['ip_hour'] >= self::MAX_ATTEMPTS_PER_HOUR => 'ip_hour',
+            (int) $row['ip_day'] >= self::MAX_ATTEMPTS_PER_DAY   => 'ip_day',
+            (int) $row['per_key'] >= self::MAX_ATTEMPTS_PER_KEY  => 'key',
+            default                                              => null,
+        };
+        if ($limit !== null) {
+            Logger::warning('Download issue rate limited', ['ip' => $ip, 'limit' => $limit]);
             return false;
         }
 
-        $pdo->prepare('INSERT INTO download_attempts (ip, attempted_at) VALUES (:ip, NOW())')
-            ->execute(['ip' => $ip]);
+        $pdo->prepare('INSERT INTO download_attempts (ip, key_hash, attempted_at) VALUES (:ip, :key, NOW())')
+            ->execute(['ip' => $ip, 'key' => $keyHash]);
         return true;
     }
 

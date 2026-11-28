@@ -39,6 +39,7 @@ final class OwnerWorkspace
             'description' => 'text', 'category_id' => 'ref:categories', 'sub_category_id' => 'ref:sub_categories',
             'manufacturer_id' => 'ref:manufacturers', 'location_id' => 'ref:locations', 'low_stock_threshold' => 'count',
             'sold_by_amount' => 'flag', 'unit' => 'text', 'counter_id' => 'ref:counters', 'is_service' => 'flag', 'is_active' => 'flag',
+            'discount_percent' => 'percent',
         ],
         'tables'             => ['name' => 'text!', 'seats' => 'seats!'],
         'expenses'           => ['expense_date' => 'date!', 'category' => 'text!', 'amount_minor' => 'money!', 'note' => 'text'],
@@ -80,9 +81,10 @@ final class OwnerWorkspace
                 return new self($business['id'], $business['licence_active']);
             }
         }
-        throw new UserFacingException($requested === null
-            ? 'Connect a counter to your business first: Settings → Licence & Sync → Business & counters in the POS.'
-            : 'That business is not on this account.');
+        // Someone else's business and one that does not exist answer alike: 404.
+        throw $requested === null
+            ? new UserFacingException('Connect a counter to your business first: Settings → Licence & Sync → Business & counters in the POS.')
+            : new UserFacingException('That business is not on this account.', 404);
     }
 
     /** Businesses whose data exists: a counter has finished uploading or loading it. */
