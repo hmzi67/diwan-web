@@ -39,7 +39,7 @@ final class SyncEngine
         'order_items', 'order_status_events', 'attendance', 'salary_payments', 'customer_payments',
         'purchase_orders', 'purchase_order_items', 'goods_receipts', 'goods_receipt_items',
         'supplier_payments', 'stock_movements', 'stock_takes', 'stock_take_lines',
-        'departments', 'sub_categories', 'manufacturers', 'locations', 'bank_accounts',
+        'departments', 'sub_categories', 'manufacturers', 'locations', 'bank_accounts', 'deal_items',
     ];
 
     public const MAX_CHANGES = 500;

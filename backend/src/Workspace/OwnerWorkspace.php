@@ -39,6 +39,7 @@ final class OwnerWorkspace
             'description' => 'text', 'category_id' => 'ref:categories', 'sub_category_id' => 'ref:sub_categories',
             'manufacturer_id' => 'ref:manufacturers', 'location_id' => 'ref:locations', 'low_stock_threshold' => 'count',
             'sold_by_amount' => 'flag', 'unit' => 'text', 'counter_id' => 'ref:counters', 'is_service' => 'flag', 'is_active' => 'flag',
+            'discount_percent' => 'percent',
         ],
         'tables'             => ['name' => 'text!', 'seats' => 'seats!'],
         'expenses'           => ['expense_date' => 'date!', 'category' => 'text!', 'amount_minor' => 'money!', 'note' => 'text'],
