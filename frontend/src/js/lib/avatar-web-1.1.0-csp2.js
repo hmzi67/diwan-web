@@ -12,6 +12,8 @@
  * Likewise in the legacy-character validator (kg), `let t=Mg();return t(e)?` becomes
  * `return !0?`: our inlined character (js/mascot.js) has no `schema` field, so it
  * takes this path, and Mg also compiles an ajv validator.
+ * Give the file a new name on every change (and update js/mascot.js): it is imported
+ * without a ?v= stamp and the CDN and browsers cache it for a week.
  * Licenses of everything inside follow.
  *
  * ---- @bible-strong/avatar-web (1.1.0) ----

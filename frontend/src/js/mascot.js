@@ -17,7 +17,7 @@ let startTucked = false;
 try { startTucked = sessionStorage.getItem(TUCKED_KEY) === '1'; } catch {}
 
 if (matchMedia('(min-width: 640px)').matches) {
-  const { createAvatar } = await import('./lib/avatar-web-1.1.0.js');
+  const { createAvatar } = await import('./lib/avatar-web-1.1.0-csp2.js');
 
   const character = {
     name: 'Diwan Dark',
