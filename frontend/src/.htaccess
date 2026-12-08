@@ -54,6 +54,9 @@ ErrorDocument 404 /404.html
 
   # Browsers and crawlers request /favicon.ico regardless of <link rel="icon">.
   RewriteRule ^favicon\.ico$ /assets/logo.png [R=301,L]
+
+  # The features page was folded into the documentation.
+  RewriteRule ^features\.html$ /docs/ [R=301,L]
 </IfModule>
 
 # Block dotfiles, the FTP sync state file, and anything that leaks config.

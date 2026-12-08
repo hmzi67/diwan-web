@@ -299,11 +299,37 @@ body:has(#nav)::before {
     radial-gradient(34% 30% at 92% 62%, var(--color-glow) 0%, transparent 70%),
     radial-gradient(30% 26% at 45% 105%, var(--color-glow-soft) 0%, transparent 70%);
 }
-#nav + main .bg-surface.border:not(input, select, textarea) {
+#nav + main:not(.docs) .bg-surface.border:not(input, select, textarea) {
   background-color: var(--glass-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-#nav + main .bg-surface.border-line:not(input, select, textarea) {
+#nav + main:not(.docs) .bg-surface.border-line:not(input, select, textarea) {
   border-color: var(--glass-edge);
+}
+
+/* ==========================================================================
+   Documentation (/docs/). Panels there stay solid: the glass blur above made
+   every callout and card a backdrop-filter layer, which stuttered on scroll.
+   ========================================================================== */
+@layer components {
+  .docs-prose p,
+  .docs-prose li {
+    @apply text-[0.97rem] leading-[1.8];
+  }
+  .docs-prose a:not([class]) {
+    @apply underline decoration-accent/40 underline-offset-[3px] transition-colors hover:decoration-accent;
+  }
+  .docs-prose kbd {
+    @apply inline-block min-w-[1.6em] rounded-[6px] border border-b-2 border-line-hi bg-surface-hi px-[.4em] py-px text-center font-mono text-[.78em] leading-[1.5] text-ink;
+  }
+  .docs-prose code {
+    @apply rounded-[6px] border border-line bg-surface-hi px-[.35em] py-px font-mono text-[.86em] text-ink;
+  }
+  .docs-prose table th {
+    @apply bg-surface-hi text-[.8rem] uppercase tracking-[.06em];
+  }
+  .docs-prose table tbody tr {
+    @apply transition-colors hover:bg-surface-hi/50;
+  }
 }

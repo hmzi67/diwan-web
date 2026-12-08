@@ -16,7 +16,6 @@ Key facts:
 ## Product
 
 - [Home](https://diwan.codehunts.co.uk/): overview of Diwan POS, how it works, platforms and pricing summary
-- [Features](https://diwan.codehunts.co.uk/features.html): keyboard-first billing, inventory, reporting, offline sync, printer support and cross-platform licensing
 - [Products & Editions](https://diwan.codehunts.co.uk/products.html): the three licence editions, the platform builds and the services included with every licence
 - [Pricing](https://diwan.codehunts.co.uk/pricing.html): edition prices, what each includes, and pricing FAQ
 - [Restaurant POS](https://diwan.codehunts.co.uk/restaurant-pos.html): per-table bills, one-key tokens, kitchen chits and Android order-taking for restaurants and cafés
