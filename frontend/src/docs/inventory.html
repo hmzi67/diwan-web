@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory &amp; purchasing — Diwan POS docs</title>
+  <meta name="description" content="Manage products, categories, deals and stock in Diwan POS, then buy from suppliers with purchase orders, goods received notes and supplier payments.">
+  <link rel="canonical" href="https://diwan.codehunts.co.uk/docs/inventory.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diwan POS">
+  <meta property="og:title" content="Inventory &amp; purchasing — Diwan POS docs">
+  <meta property="og:description" content="Manage products, categories, deals and stock in Diwan POS, then buy from suppliers with purchase orders, goods received notes and supplier payments.">
+  <meta property="og:url" content="https://diwan.codehunts.co.uk/docs/inventory.html">
+  <meta property="og:image" content="https://diwan.codehunts.co.uk/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diwan POS — run your counter at the speed of typing">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://diwan.codehunts.co.uk/docs/inventory.html#webpage",
+          "url": "https://diwan.codehunts.co.uk/docs/inventory.html",
+          "name": "Inventory & purchasing — Diwan POS docs",
+          "description": "Manage products, categories, deals and stock in Diwan POS, then buy from suppliers with purchase orders, goods received notes and supplier payments.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://diwan.codehunts.co.uk/#website"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://diwan.codehunts.co.uk/assets/og-image.jpg"
+          },
+          "breadcrumb": {
+            "@id": "https://diwan.codehunts.co.uk/docs/inventory.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://diwan.codehunts.co.uk/docs/inventory.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://diwan.codehunts.co.uk/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Docs",
+              "item": "https://diwan.codehunts.co.uk/docs/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Inventory & purchasing",
+              "item": "https://diwan.codehunts.co.uk/docs/inventory.html"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <meta name="theme-color" content="#0A0F0D">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+</head>
+<body>
+  <a class="absolute -left-[9999px] z-[100] rounded-sm bg-accent px-[1.1rem] py-[.7rem] text-accent-ink focus:left-[clamp(1.25rem,4vw,2rem)] focus:top-3" href="#main">Skip to content</a>
+
+    <header class="group/nav sticky top-0 z-50 px-[clamp(.75rem,3vw,1.5rem)] pt-3" id="nav">
+      <div
+        class="relative mx-auto flex w-full max-w-[1180px] items-center gap-3 rounded-full border border-line/70 bg-canvas/70 py-2 pr-2 pl-5 shadow-[inset_0_1px_0_rgb(255_255_255/.04)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ease-diwan group-data-[stuck=true]/nav:border-line-hi group-data-[stuck=true]/nav:bg-surface/80 group-data-[stuck=true]/nav:shadow-[0_18px_40px_-24px_rgb(0_0_0/.8),inset_0_1px_0_rgb(255_255_255/.05)] max-[480px]:pl-4"
+      >
+        <div class="flex flex-1">
+          <a class="brand inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28" />
+            Diwan
+          </a>
+        </div>
+
+        <nav
+          class="flex items-center gap-0.5 transition-[opacity,translate] duration-200 ease-diwan max-[960px]:absolute max-[960px]:inset-x-0 max-[960px]:top-[calc(100%+.6rem)] max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-1 max-[960px]:rounded-3xl max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-2 max-[960px]:shadow-[0_30px_60px_-24px_rgb(0_0_0/.85)] max-[960px]:backdrop-blur-xl max-[960px]:starting:-translate-y-2 max-[960px]:starting:opacity-0"
+          id="nav-links"
+          aria-label="Primary"
+        >
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/">Home</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/features.html">Features</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/pricing.html">Pricing</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/contact.html">Contact</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base min-[961px]:hidden" href="/auth/login.html">Log in</a>
+          <a class="mt-1 rounded-2xl bg-accent px-4 py-3 text-center text-base font-semibold text-accent-ink transition-colors hover:bg-accent-hi sm:hidden" href="/pricing.html">Get Started</a>
+        </nav>
+
+        <div class="flex items-center justify-end gap-1.5 min-[961px]:flex-1">
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:text-ink max-[960px]:hidden" href="/auth/login.html">Log in</a>
+          <a
+            class="group/cta inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[.9rem] font-semibold text-accent-ink shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_8px_24px_-12px_var(--color-accent)] transition duration-200 ease-diwan hover:-translate-y-px hover:bg-accent-hi hover:shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_12px_30px_-10px_var(--color-accent)] max-sm:hidden"
+            href="/pricing.html"
+          >
+            Get Started
+            <svg class="transition-transform duration-200 ease-diwan group-hover/cta:translate-x-0.5" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button
+            class="group/menu hidden size-10 cursor-pointer place-items-center rounded-full border border-line bg-surface p-0 text-ink transition-colors duration-200 ease-diwan hover:border-line-hi max-[960px]:inline-grid"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45" d="M3 5h12" />
+              <path class="transition-opacity duration-200 group-aria-expanded/menu:opacity-0" d="M3 9h12" />
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45" d="M3 13h12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+  <main id="main">
+    <section class="border-t border-line py-[clamp(2.5rem,6vw,4.5rem)]">
+      <div class="mx-auto grid w-full max-w-[1180px] grid-cols-[250px_minmax(0,1fr)] gap-12 px-[clamp(1.25rem,4vw,2rem)] max-[960px]:grid-cols-1 max-[960px]:gap-8">
+<nav class="sticky top-24 self-start max-[960px]:static max-[960px]:rounded-md max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-3" aria-label="Documentation">
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/">Documentation home</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Get started</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/getting-started.html">Getting started</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/account.html">Your online account</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/business-back-office.html">Business back office</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/licensing.html">Licences, activation &amp; renewal</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Using Diwan POS</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/billing.html">Billing &amp; checkout</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/tables-orders.html">Tables, orders, kitchen &amp; delivery</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" aria-current="page" href="/docs/inventory.html">Inventory &amp; purchasing</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/customers-ledger.html">Customers, ledger &amp; expenses</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/staff.html">Users, roles, employees &amp; shifts</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/reports.html">Dashboard &amp; reports</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/settings.html">Settings</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Advanced</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/multi-counter.html">Multiple counters &amp; sync</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Help</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+  </ul>
+</nav>
+
+        <article class="doc min-w-0 max-w-[78ch]">
+          <p class="mb-2 text-[.82rem] text-faint"><a href="/">Home</a> &rsaquo; <a href="/docs/">Docs</a> &rsaquo; Inventory &amp; purchasing</p>
+          <h1 class="mb-[.6rem] text-[clamp(1.8rem,4vw,2.6rem)] tracking-[-.03em]">Inventory & purchasing</h1>
+          <p class="mb-8 border-b border-line pb-6 text-[1rem] text-muted">How to keep your catalogue and stock accurate, and how to order from and pay your suppliers.</p>
+
+          <div class="mb-10 rounded-md border border-line bg-surface px-6 py-5">
+            <p class="mb-3 text-[.8rem] font-semibold text-muted">On this page</p>
+            <ol class="pl-[1.1rem]"><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#screen">The Inventory screen</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#add-item">Add or edit an item</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#categories">Categories and topping groups</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#deals">Deals</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#adjust">Adjust stock</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#stocktake">Stock take</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#movements">Stock movements</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#labels">Barcode labels</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#csv">Import items from CSV</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#delete">Archive and delete</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#oversold">Oversold alert</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#readonly">Cashier read-only view</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#purchasing">Purchasing</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#receive">Receive goods (GRN)</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#incoming">Incoming stock</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#supplier-pay">Supplier payments and ledger</a></li></ol>
+          </div>
+
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="screen">1. The Inventory screen</h2>
+<p>Inventory is your product catalogue: items, categories, deals, stock counts, adjustments, stock takes, barcode labels and bulk import. Its header reads <strong>Inventory</strong> (<em>Keep your products organized and your shelves ready.</em>).</p><p><strong>Who can do this:</strong> Owner and Admin have full access. A Cashier can look at Inventory but not change it (see <a href="#readonly">Cashier read-only view</a>).</p><p>The toolbar (Owner and Admin) has <strong>Categories</strong>, <strong>Deals</strong>, <strong>Stock take</strong>, <strong>Movements</strong>, <strong>Labels</strong>, <strong>Import CSV</strong> and <strong>Add item</strong>. The <strong>Deals</strong> entry in the sidebar opens the same Deals window.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">The product table</h3><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Column</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><strong>Product</strong></td><td>Name, with a <strong>Deal</strong> tag, a <strong>-N%</strong> tag for discounted items and a flame for best sellers.</td></tr><tr><td><strong>Barcode</strong>, <strong>Category</strong></td><td>As entered.</td></tr><tr><td><strong>Selling price</strong></td><td>The price, with the base price struck through when a discount applies.</td></tr><tr><td><strong>Cost</strong>, <strong>Stock</strong></td><td>Services show a dash instead of a stock figure.</td></tr><tr><td><strong>Availability</strong></td><td><strong>Deal</strong>, <strong>Service</strong>, <strong>Out of stock</strong> (stock zero or below), <strong>Low stock</strong> or <strong>In stock</strong>.</td></tr><tr><td><strong>Actions</strong></td><td><strong>Adjust stock for &lt;name&gt;</strong>, <strong>Edit &lt;name&gt;</strong>, <strong>Delete &lt;name&gt;</strong>.</td></tr></tbody></table></div><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Search and filters</h3><ul class="list-disc"><li>Search box: <strong>Products by name or barcode&hellip;</strong>.</li><li>Category dropdown (<strong>All categories</strong>).</li><li>Toggle chips: <strong>Low stock</strong>, <strong>Out of stock</strong>, <strong>Best sellers</strong>.</li><li><strong>Price</strong> minimum and maximum boxes.</li><li><strong>Clear filters</strong> appears when any filter is active.</li></ul><p>Filters combine, so an item must match all of them. Best sellers are worked out live from recent sales.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="add-item">2. Add or edit an item</h2>
+<ol class="list-decimal"><li>Click <strong>Add item</strong> (or the <strong>Edit &lt;name&gt;</strong> button on a row). Items that are deals open the deal form instead (see <a href="#deals">Deals</a>).</li><li>Fill in the fields below. Only <strong>Name</strong> and <strong>Price</strong> are required.</li><li>Click <strong>Add item</strong> (or <strong>Save changes</strong> when editing). <kbd>Esc</kbd> or <strong>Cancel</strong> closes without saving.</li></ol><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Field</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><strong>Product image</strong></td><td><strong>Upload photo</strong> / <strong>Change photo</strong> / <strong>Remove photo</strong>. JPG, PNG, WEBP or GIF, under 5 MB. Optional.</td></tr><tr><td><strong>Name</strong></td><td>Required: <strong>Item name is required.</strong></td></tr><tr><td><strong>SKU / Barcode</strong></td><td>Optional. Scan or type. <kbd>Enter</kbd> does not submit the form, so a scanner will not save it early.</td></tr><tr><td><strong>Quick code</strong></td><td>Optional, 2 to 4 digits (<strong>Quick code must be 2-4 digits.</strong>). New items start with the next unused code. Used for keyboard billing.</td></tr><tr><td><strong>Description</strong></td><td>Optional.</td></tr><tr><td><strong>Price</strong></td><td>Required, zero or more: <strong>Enter a valid price.</strong></td></tr><tr><td><strong>Cost</strong></td><td>Optional, default 0.</td></tr><tr><td><strong>Discount %</strong></td><td>Optional, 0 to 100 (<strong>Discount must be between 0 and 100%.</strong>). A helper line shows the resulting selling price.</td></tr><tr><td><strong>When a counter can't check stock</strong></td><td>What this till does if it cannot confirm stock (for example the router or internet is down): <strong>Keep selling (an oversell is flagged afterwards)</strong> (the default), <strong>Sell only this counter's share (never more than exists)</strong>, or <strong>Don't sell until stock can be checked</strong>.</td></tr><tr><td><strong>Stock qty</strong></td><td>Hidden for services. Default 0. Must be a whole number unless <strong>Sold by amount</strong> is on.</td></tr><tr><td><strong>Low-stock at</strong></td><td>Default 5, a whole number of 0 or more. The item shows <strong>Low stock</strong> at or below this level.</td></tr><tr><td><strong>Sold by amount</strong></td><td>Tick for weighed or measured items. Shows an optional <strong>Unit</strong> (for example kg) and allows fractional stock.</td></tr><tr><td><strong>Category</strong></td><td>Defaults to <strong>Uncategorized</strong>. Click <strong>New</strong> to add one on the spot (<kbd>Enter</kbd> or <strong>Add</strong>).</td></tr><tr><td><strong>Sub category</strong>, <strong>Manufacturer</strong>, <strong>Location</strong></td><td>Optional. Shown only when your catalogue has entries for them.</td></tr><tr><td><strong>Offer</strong></td><td>Buy-and-get-free: <strong>Buy [qty] get [qty] free of</strong> the same item or another active item. Fill in both quantities or neither, as whole numbers above 0. <strong>Remove offer</strong> clears it. Hidden for sold-by-amount items.</td></tr><tr><td><strong>Toppings</strong></td><td>Restaurants with topping groups only. Choose a group or <strong>No toppings</strong>.</td></tr><tr><td><strong>Counter</strong></td><td>Shown when the Tables module is on. Picks the kitchen counter that receives this item's token, or <strong>No counter &mdash; never prints a token</strong>. See <a href="/docs/tables-orders.html#kot">Tables, orders, kitchen &amp; delivery</a>.</td></tr></tbody></table></div><div class="mb-7 rounded-md border border-accent-dim bg-glow-soft p-5 [&_p]:mb-0 [&_p]:text-ink [&_p+p]:mt-3"><p><strong>Tip.</strong> Prefer to manage products from a browser? See <a href="/docs/business-back-office.html">Business back office</a>.</p></div>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="categories">3. Categories and topping groups</h2>
+<ol class="list-decimal"><li>Click <strong>Categories</strong>.</li><li>Type a name in <strong>Category name, e.g. Drinks</strong>. Add a photo if you like.</li><li>Restaurants can switch on <strong>Topping group</strong>: its items are offered as toppings and hidden from the billing menu.</li><li>Click <strong>Add category</strong> (or <strong>Save changes</strong> when editing; <strong>Cancel</strong> stops editing).</li></ol><p>Each row has <strong>Edit</strong> and <strong>Delete</strong>. Deleting asks <strong>Delete &ldquo;X&rdquo;?</strong>; the products stay in inventory, just without a category. An empty name shows <strong>Enter a category name.</strong></p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="deals">4. Deals</h2>
+<p>A deal sells several items together at one price. Click <strong>Deals</strong>, then <strong>New deal</strong>. Existing deals are listed with <strong>Edit</strong>, <strong>Delete</strong> and an <strong>Off sale</strong> tag when switched off. With none yet you see <strong>No deals yet. Create one to sell several items together.</strong></p><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Field</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><strong>Deal name</strong></td><td>Required: <strong>Give the deal a name.</strong></td></tr><tr><td><strong>Deal price</strong></td><td>Required: <strong>Enter a valid deal price.</strong></td></tr><tr><td><strong>Discount %</strong></td><td>Optional, 0 to 100.</td></tr><tr><td><strong>Category</strong></td><td>Optional. <strong>No category (shows under Deals)</strong> by default.</td></tr><tr><td><strong>Kitchen counter</strong></td><td>Restaurants only. <strong>No kitchen token</strong> by default.</td></tr><tr><td><strong>Description</strong></td><td>Optional.</td></tr><tr><td><strong>Available weekdays</strong></td><td>Toggle the days the deal runs. Pick none for every day.</td></tr><tr><td><strong>From</strong> / <strong>To</strong> time</td><td>Set both or neither: <strong>Set both From and To, or leave both empty.</strong> The end time is exclusive, and a window that runs past midnight counts its after-midnight part toward the previous day.</td></tr><tr><td><strong>Items in this deal</strong></td><td>Search <strong>Search inventory to add an item&hellip;</strong> and press <kbd>Enter</kbd> to add the first match, or click <strong>New item</strong>. Each line needs a quantity above zero. Add at least one item.</td></tr><tr><td><strong>On sale</strong></td><td>Switch off to stop selling the deal without deleting it.</td></tr></tbody></table></div><p>The form shows what the items cost separately next to the deal price and the saving. Click <strong>Save deal</strong>.</p><p>At the till, a deal outside its weekdays or hours is hidden from the grid. Deleting a deal that has been sold archives it instead, so past reports stay accurate (<strong>Deleted X.</strong> or <strong>X was archived (it has sales).</strong>).</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="adjust">5. Adjust stock</h2>
+<ol class="list-decimal"><li>Click the adjust button on a row (<strong>Adjust stock for &lt;name&gt;</strong>). The window shows <strong>On hand</strong>.</li><li>Choose one option: <strong>Add stock</strong> (stock received outside a purchase order), <strong>Damaged / lost</strong> (expired, broken or stolen) or <strong>Set count</strong> (replace the on-hand figure).</li><li>Enter the <strong>Quantity</strong> (for <strong>Set count</strong> the label is <strong>Counted quantity</strong>). It must be zero or more.</li><li>Optionally add a <strong>Reason / note</strong>.</li><li>Click <strong>Save</strong>. You see <strong>Stock updated for &lt;name&gt;.</strong></li></ol><p>For goods bought from a supplier, receive them through <a href="#receive">Receive goods</a> instead so the cost and supplier balance stay right.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="stocktake">6. Stock take</h2>
+<p>Stock take is available on plans that include advanced inventory &mdash; see <a href="/pricing.html">Pricing</a>.</p><ol class="list-decimal"><li>Click <strong>Stock take</strong>.</li><li>Find items with <strong>Find item or scan barcode</strong>. Add a <strong>Note</strong> if you like, for example a month-end count.</li><li>For each item you count, enter the figure under <strong>Counted</strong>. Leave it blank for items you did not count. The table shows <strong>System</strong> and <strong>Difference</strong> beside it.</li><li>Click <strong>Save count</strong>. It stays disabled until at least one item is counted.</li></ol><p>Only counted rows are saved, and each counted item's stock becomes the counted figure. The result, <strong>Stock take #N saved</strong>, shows Expected, Counted, Variance and Value with a <strong>Net variance</strong>. <strong>Previous stock takes</strong> lists the latest eight; click one to reopen it.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="movements">7. Stock movements</h2>
+<p>Click <strong>Movements</strong> for a history of stock changes. Filter by type (<strong>All movements</strong>, <strong>Goods received</strong>, <strong>Stock added</strong>, <strong>Damaged / lost</strong>, <strong>Count corrected</strong>, <strong>Stock take</strong>) and by date range. Columns: <strong>When</strong>, <strong>Item</strong>, <strong>Type</strong>, <strong>Change</strong>, <strong>Value</strong>, <strong>Note</strong>. Sales are not listed here. With no results you see <strong>No stock movements.</strong></p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="labels">8. Barcode labels</h2>
+<p>Printing labels is available on plans that include advanced inventory &mdash; see <a href="/pricing.html">Pricing</a>.</p><ol class="list-decimal"><li>Tick the items you want, or leave nothing ticked to use everything the current filters show. Click <strong>Labels</strong>.</li><li>If the window says <strong>N item(s) have no barcode yet.</strong>, click <strong>Generate</strong> to give them in-store barcodes.</li><li>Choose the layout: <strong>Label printer (roll)</strong> or <strong>A4 sticker sheet</strong>.</li><li>Set <strong>Width</strong> (mm, default 50), <strong>Height</strong> (mm, default 30) and <strong>Copies each</strong> (1 to 500).</li><li>Tick what to print: <strong>Product name</strong>, <strong>Price</strong>, <strong>Code under bars</strong>.</li><li>Click <strong>Print N label(s)</strong>. Only items with a barcode are included. You see <strong>Label PDF saved &mdash; print it on your label printer.</strong></li></ol><p>Diwan remembers your layout on this device.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="csv">9. Import items from CSV</h2>
+<p>CSV import is available on plans that include advanced inventory &mdash; see <a href="/pricing.html">Pricing</a>.</p><ol class="list-decimal"><li>Click <strong>Import CSV</strong>. Click <strong>Download an example CSV</strong> to get <code>inventory-import-template.csv</code> and see the layout.</li><li>Choose your <code>.csv</code> file.</li><li>Review the result and click <strong>Done</strong>.</li></ol><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Column</th><th scope="col">Required?</th></tr></thead><tbody><tr><td><code>name</code></td><td>Required.</td></tr><tr><td><code>price</code></td><td>Required.</td></tr><tr><td><code>barcode</code>, <code>category</code>, <code>cost</code></td><td>Optional.</td></tr><tr><td><code>stock</code> (or <code>stock_qty</code>)</td><td>Optional.</td></tr><tr><td><code>low_stock_threshold</code> (or <code>threshold</code>)</td><td>Optional.</td></tr></tbody></table></div><p>Column order and capitalisation do not matter. The result shows <strong>N item(s) imported.</strong> and <strong>N row(s) skipped.</strong> with a table of <strong>Row N</strong> and the reason for each skipped row. Fix those rows and import them again. There is no CSV export on this page.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="delete">10. Archive and delete</h2>
+<ul class="list-disc"><li><strong>Delete one item:</strong> click <strong>Delete &lt;name&gt;</strong>. If the item has sale history it is archived instead (<strong>has sale history, so it was archived instead of deleted</strong>) so past reports stay correct.</li><li><strong>Delete several:</strong> tick the row checkboxes (or <strong>Select all items</strong>), click <strong>Delete selected</strong> and confirm <strong>Delete N items?</strong>. The result reads like <strong>N deleted, N archived (has sale history), N failed.</strong></li></ul><p>Selections clear themselves when items leave the filtered list.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="oversold">11. Oversold alert</h2>
+<p>If a till sold something while it could not check stock (router or internet down), a red alert on Inventory lists the items now below zero: <em>Sold while a counter could not check stock (router or internet down). Count these and adjust the stock.</em> Count the shelf and use <a href="#adjust">Adjust stock</a> to correct the figure. Services have no stock and never appear here.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="readonly">12. Cashier read-only view</h2>
+<p>A Cashier sees the <strong>Read-only access</strong> badge. The toolbar buttons, row actions, checkboxes and bulk delete are not shown. Stock take, Labels and CSV import also need a plan that includes advanced inventory. See <a href="/pricing.html">Pricing</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="purchasing">13. Purchasing</h2>
+<p>Purchasing records what you buy from suppliers and what you owe them. <strong>Who can do this:</strong> Owner and Admin. The header shows <strong>You owe suppliers</strong>, <strong>Open orders</strong> and <strong>Suppliers</strong>. The tabs are <strong>Purchase orders</strong>, <strong>Goods received</strong>, <strong>Incoming stock</strong>, <strong>Suppliers</strong> and <strong>Supplier payments</strong>.</p><div class="mb-7 rounded-md border border-line-hi bg-surface p-5 [&_p]:mb-0 [&_p]:text-ink [&_p+p]:mt-3"><p><strong>Important.</strong> Purchase orders and goods receipts are always against one supplier. Until you add an active supplier, <strong>Receive goods</strong> and <strong>New order</strong> are disabled and the screen says <strong>Add a supplier first</strong>.</p></div><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Suppliers</h3><ol class="list-decimal"><li>Open the <strong>Suppliers</strong> tab and click <strong>Add supplier</strong>.</li><li>Enter the <strong>Company name</strong> (required). Contact person, phone, email, address and notes (such as payment terms or delivery days) are optional.</li><li>Click <strong>Add supplier</strong> (or <strong>Save changes</strong> when editing).</li></ol><p>Each row has <strong>Pay</strong>, <strong>Ledger</strong>, <strong>Edit</strong> and <strong>Archive</strong> (or <strong>Restore</strong>). Tick <strong>Show archived</strong> to see archived suppliers. Archiving asks for no confirmation. With none yet you see <strong>No suppliers yet.</strong></p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Create a purchase order</h3><ol class="list-decimal"><li>Click <strong>New order</strong>. The window is <strong>New purchase order</strong>.</li><li>Choose the <strong>Supplier</strong> (active suppliers only), the <strong>Order date</strong> (today by default) and an optional <strong>Expected delivery</strong>.</li><li>Under the lines, choose each <strong>Item</strong> (<strong>Choose item&hellip;</strong>), then <strong>Qty</strong> (default 1) and <strong>Unit cost</strong> (filled from the item's cost). The line total is worked out for you. Use <strong>Add item</strong> for more lines and <strong>Remove line</strong> to drop one.</li><li>Add <strong>Notes</strong> if needed.</li><li>Click <strong>Save draft</strong> to keep working on it later, or <strong>Place order</strong> to send it.</li></ol><p>Errors: <strong>Choose a supplier</strong>, <strong>Add at least one item</strong>. Lines with no item or a quantity of zero are dropped.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Purchase order statuses</h3><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">Actions on the row</th></tr></thead><tbody><tr><td><strong>draft</strong></td><td>Saved, not sent.</td><td><strong>Edit</strong>, <strong>Place</strong>, <strong>Cancel</strong></td></tr><tr><td><strong>ordered</strong></td><td>Placed with the supplier.</td><td><strong>Receive</strong>, <strong>Cancel</strong></td></tr><tr><td><strong>partial</strong></td><td>Some goods received.</td><td><strong>Receive</strong>, <strong>Cancel</strong></td></tr><tr><td><strong>received</strong></td><td>Everything received.</td><td>&mdash;</td></tr><tr><td><strong>cancelled</strong></td><td>Called off.</td><td>&mdash;</td></tr></tbody></table></div><p>Only drafts can be edited. <strong>Cancel</strong> asks no confirmation. Use <strong>All statuses</strong> to filter the list. With none yet you see <strong>No purchase orders yet.</strong></p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="receive">14. Receive goods (GRN)</h2>
+<p>Receiving is the only way purchased stock goes up. It creates a goods received note (GRN).</p><ol class="list-decimal"><li>Click <strong>Receive</strong> on an ordered or partial purchase order, or click <strong>Receive goods</strong> at the top for goods that came without an order. The window is <strong>Receive goods (GRN)</strong> (or <strong>Receive goods &mdash; PO #N</strong>).</li><li>Choose the <strong>Supplier</strong> (locked when receiving against an order), the <strong>Received on</strong> date and an optional <strong>Supplier invoice no.</strong></li><li>Check the lines: <strong>Item</strong>, <strong>Qty</strong>, <strong>Unit cost</strong>, and optionally <strong>Batch</strong> and <strong>Expiry</strong> date. From an order, lines are filled with what is still outstanding and fully received lines are left out. Without an order, choose items freely with <strong>Add item</strong>.</li><li>Add <strong>Notes</strong> if needed.</li><li>Click <strong>Receive into stock</strong>.</li></ol><p>Stock goes up and each item's cost becomes the unit cost you received it at. Errors: <strong>Choose a supplier</strong>, <strong>Add at least one received item</strong>.</p><p>The <strong>Goods received</strong> tab lists past receipts; click one to see its items, quantities, costs, batch, expiry and total (<strong>Nothing received yet.</strong> when empty).</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="incoming">15. Incoming stock</h2>
+<p>The <strong>Incoming stock</strong> tab lists items still on order: <strong>Item</strong>, <strong>Supplier</strong>, <strong>PO</strong>, <strong>Still to come</strong>, <strong>Value</strong> and <strong>Expected</strong>. When nothing is outstanding you see <strong>Nothing on order.</strong></p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="supplier-pay">16. Supplier payments and ledger</h2>
+<ol class="list-decimal"><li>On the <strong>Suppliers</strong> tab click <strong>Pay</strong> beside the supplier. The window is <strong>Pay &lt;name&gt;</strong> and shows what you owe.</li><li>Enter the <strong>Amount</strong> (above zero). <strong>All</strong> fills in the full balance when you owe something.</li><li>Choose the payment method, the date (today by default) and an optional <strong>Reference</strong> such as a cheque or transaction number, and a note.</li><li>Click <strong>Record payment</strong>.</li></ol><p>The <strong>Supplier payments</strong> tab lists every payment with date, supplier, method, reference or note and amount (<strong>No supplier payments recorded.</strong> when empty).</p><p>A supplier's balance is what you purchased minus what you paid. <strong>You owe suppliers</strong> never shows a negative total.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Supplier ledger</h3><p>Click <strong>Ledger</strong> on a supplier row for a statement with a date range and a <strong>CSV</strong> export. The same statement is available from the Ledger screen; see <a href="/docs/customers-ledger.html#ledger">Customers, ledger &amp; expenses</a>.</p>
+
+          <div class="mt-14 grid grid-cols-2 gap-4 max-xs:grid-cols-1"><a class="group flex flex-col gap-1 rounded-md border border-line bg-surface px-5 py-4 transition-colors duration-200 ease-diwan hover:border-line-hi" href="/docs/tables-orders.html"><span class="text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Previous</span><span class="text-[.95rem] font-semibold text-ink">Tables, orders, kitchen &amp; delivery</span></a><a class="group flex flex-col gap-1 rounded-md border border-line bg-surface px-5 py-4 transition-colors duration-200 ease-diwan hover:border-line-hi text-right" href="/docs/customers-ledger.html"><span class="text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Next</span><span class="text-[.95rem] font-semibold text-ink">Customers, ledger &amp; expenses</span></a></div>
+
+          <div class="mt-10 rounded-md border border-line bg-surface p-5 [&_p]:mb-0">
+            <p><strong>Still stuck?</strong> <a href="/contact.html">Contact support</a> &mdash; we reply within one business day (Monday to Saturday, 10:00am&ndash;7:00pm PKT).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-elevated py-14 pb-8">
+    <div class="mx-auto w-full max-w-[1180px] px-[clamp(1.25rem,4vw,2rem)]">
+      <div class="grid gap-10 grid-cols-[1.4fr_1fr_1fr_1.3fr] max-[860px]:grid-cols-2 max-[860px]:gap-8 max-xs:grid-cols-1">
+        <div class="max-[860px]:col-span-2">
+          <a class="mb-[.9rem] inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28">
+            Diwan
+          </a>
+          <p class="max-w-[34ch] text-[.88rem] leading-[1.7] text-muted">
+            Keyboard-first point of sale for retail, restaurants and pharmacies.
+            Monthly plans, works offline.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Product</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/products.html">Products &amp; Editions</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pricing.html">Pricing</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/features.html">Features</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/restaurant-pos.html">For restaurants</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/retail-pos.html">For retail shops</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pharmacy-pos.html">For pharmacies</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/support.html">Docs &amp; Support</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/#download">Download</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/blog/introducing-diwan-pos.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Legal</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/privacy.html">Privacy Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/refund-policy.html">Refund Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/service-delivery.html">Service Delivery</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Contact</h2>
+          <address class="not-italic text-[.88rem] leading-[1.75] text-muted [&_a]:inline">
+            Diwan — operated by Hamza Waheed<br>
+            I-10/2, Islamabad 44000<br>
+            Islamabad Capital Territory, Pakistan<br>
+            <a class="hover:text-accent" href="tel:+923143288112">0314 3288112</a><br>
+            <a class="hover:text-accent" href="mailto:hamzawaheed057@gmail.com">hamzawaheed057@gmail.com</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[.82rem] text-faint">
+        <p>&copy; 2026 Diwan. Operated by Hamza Waheed, sole proprietor.</p>
+        <p><a class="hover:text-accent" href="/contact.html">Contact</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

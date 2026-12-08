@@ -30,6 +30,7 @@ Key facts:
 ## Support
 
 - [Docs & Support](https://diwan.codehunts.co.uk/support.html): downloading the installer, activating a licence, updating, and getting help
+- [Documentation](https://diwan.codehunts.co.uk/docs/): step-by-step guides for setup, licensing, the online dashboard and the business back office
 - [Contact](https://diwan.codehunts.co.uk/contact.html): support email, phone, business address and response times
 
 ## Policies

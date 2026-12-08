@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting &amp; FAQ — Diwan POS docs</title>
+  <meta name="description" content="Fixes for common Diwan POS problems with accounts, downloads, licences, PINs, billing, printing, sync and reports, plus answers to common questions.">
+  <link rel="canonical" href="https://diwan.codehunts.co.uk/docs/troubleshooting.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diwan POS">
+  <meta property="og:title" content="Troubleshooting &amp; FAQ — Diwan POS docs">
+  <meta property="og:description" content="Fixes for common Diwan POS problems with accounts, downloads, licences, PINs, billing, printing, sync and reports, plus answers to common questions.">
+  <meta property="og:url" content="https://diwan.codehunts.co.uk/docs/troubleshooting.html">
+  <meta property="og:image" content="https://diwan.codehunts.co.uk/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diwan POS — run your counter at the speed of typing">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://diwan.codehunts.co.uk/docs/troubleshooting.html#webpage",
+          "url": "https://diwan.codehunts.co.uk/docs/troubleshooting.html",
+          "name": "Troubleshooting & FAQ — Diwan POS docs",
+          "description": "Fixes for common Diwan POS problems with accounts, downloads, licences, PINs, billing, printing, sync and reports, plus answers to common questions.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://diwan.codehunts.co.uk/#website"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://diwan.codehunts.co.uk/assets/og-image.jpg"
+          },
+          "breadcrumb": {
+            "@id": "https://diwan.codehunts.co.uk/docs/troubleshooting.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://diwan.codehunts.co.uk/docs/troubleshooting.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://diwan.codehunts.co.uk/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Docs",
+              "item": "https://diwan.codehunts.co.uk/docs/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Troubleshooting & FAQ",
+              "item": "https://diwan.codehunts.co.uk/docs/troubleshooting.html"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <meta name="theme-color" content="#0A0F0D">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+</head>
+<body>
+  <a class="absolute -left-[9999px] z-[100] rounded-sm bg-accent px-[1.1rem] py-[.7rem] text-accent-ink focus:left-[clamp(1.25rem,4vw,2rem)] focus:top-3" href="#main">Skip to content</a>
+
+    <header class="group/nav sticky top-0 z-50 px-[clamp(.75rem,3vw,1.5rem)] pt-3" id="nav">
+      <div
+        class="relative mx-auto flex w-full max-w-[1180px] items-center gap-3 rounded-full border border-line/70 bg-canvas/70 py-2 pr-2 pl-5 shadow-[inset_0_1px_0_rgb(255_255_255/.04)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ease-diwan group-data-[stuck=true]/nav:border-line-hi group-data-[stuck=true]/nav:bg-surface/80 group-data-[stuck=true]/nav:shadow-[0_18px_40px_-24px_rgb(0_0_0/.8),inset_0_1px_0_rgb(255_255_255/.05)] max-[480px]:pl-4"
+      >
+        <div class="flex flex-1">
+          <a class="brand inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28" />
+            Diwan
+          </a>
+        </div>
+
+        <nav
+          class="flex items-center gap-0.5 transition-[opacity,translate] duration-200 ease-diwan max-[960px]:absolute max-[960px]:inset-x-0 max-[960px]:top-[calc(100%+.6rem)] max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-1 max-[960px]:rounded-3xl max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-2 max-[960px]:shadow-[0_30px_60px_-24px_rgb(0_0_0/.85)] max-[960px]:backdrop-blur-xl max-[960px]:starting:-translate-y-2 max-[960px]:starting:opacity-0"
+          id="nav-links"
+          aria-label="Primary"
+        >
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/">Home</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/features.html">Features</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/pricing.html">Pricing</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/contact.html">Contact</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base min-[961px]:hidden" href="/auth/login.html">Log in</a>
+          <a class="mt-1 rounded-2xl bg-accent px-4 py-3 text-center text-base font-semibold text-accent-ink transition-colors hover:bg-accent-hi sm:hidden" href="/pricing.html">Get Started</a>
+        </nav>
+
+        <div class="flex items-center justify-end gap-1.5 min-[961px]:flex-1">
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:text-ink max-[960px]:hidden" href="/auth/login.html">Log in</a>
+          <a
+            class="group/cta inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[.9rem] font-semibold text-accent-ink shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_8px_24px_-12px_var(--color-accent)] transition duration-200 ease-diwan hover:-translate-y-px hover:bg-accent-hi hover:shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_12px_30px_-10px_var(--color-accent)] max-sm:hidden"
+            href="/pricing.html"
+          >
+            Get Started
+            <svg class="transition-transform duration-200 ease-diwan group-hover/cta:translate-x-0.5" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button
+            class="group/menu hidden size-10 cursor-pointer place-items-center rounded-full border border-line bg-surface p-0 text-ink transition-colors duration-200 ease-diwan hover:border-line-hi max-[960px]:inline-grid"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45" d="M3 5h12" />
+              <path class="transition-opacity duration-200 group-aria-expanded/menu:opacity-0" d="M3 9h12" />
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45" d="M3 13h12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+  <main id="main">
+    <section class="border-t border-line py-[clamp(2.5rem,6vw,4.5rem)]">
+      <div class="mx-auto grid w-full max-w-[1180px] grid-cols-[250px_minmax(0,1fr)] gap-12 px-[clamp(1.25rem,4vw,2rem)] max-[960px]:grid-cols-1 max-[960px]:gap-8">
+<nav class="sticky top-24 self-start max-[960px]:static max-[960px]:rounded-md max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-3" aria-label="Documentation">
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/">Documentation home</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Get started</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/getting-started.html">Getting started</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/account.html">Your online account</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/business-back-office.html">Business back office</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/licensing.html">Licences, activation &amp; renewal</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Using Diwan POS</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/billing.html">Billing &amp; checkout</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/tables-orders.html">Tables, orders, kitchen &amp; delivery</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/inventory.html">Inventory &amp; purchasing</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/customers-ledger.html">Customers, ledger &amp; expenses</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/staff.html">Users, roles, employees &amp; shifts</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/reports.html">Dashboard &amp; reports</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/settings.html">Settings</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Advanced</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/multi-counter.html">Multiple counters &amp; sync</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Help</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" aria-current="page" href="/docs/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+  </ul>
+</nav>
+
+        <article class="doc min-w-0 max-w-[78ch]">
+          <p class="mb-2 text-[.82rem] text-faint"><a href="/">Home</a> &rsaquo; <a href="/docs/">Docs</a> &rsaquo; Troubleshooting &amp; FAQ</p>
+          <h1 class="mb-[.6rem] text-[clamp(1.8rem,4vw,2.6rem)] tracking-[-.03em]">Troubleshooting & FAQ</h1>
+          <p class="mb-8 border-b border-line pb-6 text-[1rem] text-muted">Find your problem by area, see the usual cause, and follow the fix. Quick answers to common questions are at the end.</p>
+
+          <div class="mb-10 rounded-md border border-line bg-surface px-6 py-5">
+            <p class="mb-3 text-[.8rem] font-semibold text-muted">On this page</p>
+            <ol class="pl-[1.1rem]"><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#account">Account and email</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#download">Download and install</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#licence">Licence and activation</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#signin">Sign-in and PINs</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#billing">Billing and printing</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#sync">Sync and counters</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#reports">Reports</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#faq">FAQ</a></li></ol>
+          </div>
+
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="account">1. Account and email</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>The verification email does not arrive</td><td>It may be in spam or promotions, or the address was mistyped.</td><td>Check spam and promotions. On the <strong>Check your email</strong> page click <strong>Resend verification email</strong>, or <strong>Use a different email</strong> to correct the address.</td></tr><tr><td><strong>That link didn't work</strong></td><td>The verification link works once and expires after 24 hours.</td><td>Click <strong>Go to log in</strong>. The login page offers to send a new link.</td></tr><tr><td><strong>Verify your email</strong> appears when you log in</td><td>The password is right but the email is not verified yet.</td><td>Use the button to send a new link, then open it.</td></tr><tr><td><strong>Email or password is incorrect.</strong></td><td>The details do not match, or too many attempts were made recently.</td><td>Check the details and try again, or click <strong>Forgot password?</strong>. After several failed tries wait a few minutes.</td></tr><tr><td><strong>This link has expired</strong> (password reset)</td><td>Reset links work once and expire after an hour.</td><td>Click <strong>Request a new link</strong>.</td></tr><tr><td>After resetting, you see <strong>Password updated</strong></td><td>The reset worked.</td><td>Click <strong>Sign in</strong> and use the new password.</td></tr><tr><td>You want your account deleted</td><td>There is no delete button on the website.</td><td>Send a <strong>Privacy</strong> request from the <a href="/contact.html">Contact page</a>.</td></tr></tbody></table></div><p>More: <a href="/docs/account.html">Your online account</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="download">2. Download and install</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><strong>That licence key is not valid or has expired.</strong></td><td>The key was mistyped, is expired or is not active.</td><td>Copy the key again from your dashboard. See <a href="/docs/licensing.html">Licences</a>.</td></tr><tr><td><strong>Too many attempts. Please try again later.</strong></td><td>Too many download attempts in a short time.</td><td>Wait a while, then try again.</td></tr><tr><td><strong>Download limit reached for this licence. Contact support.</strong></td><td>Each licence has a download limit.</td><td><a href="/contact.html">Contact support</a>.</td></tr><tr><td><strong>The Android app is not part of your plan&hellip;</strong></td><td>Your plan does not include the mobile app.</td><td>See <a href="/pricing.html">Pricing</a>.</td></tr><tr><td><strong>That installer is not available yet.</strong></td><td>That build is not published yet.</td><td>Choose another variant, or contact support.</td></tr><tr><td><strong>Invalid download link.</strong></td><td>The download link is not valid. Links are single-use and valid for 15 minutes.</td><td>Request a new link.</td></tr><tr><td>The Windows installer needs the internet</td><td>It downloads WebView2 if your PC lacks it.</td><td>Stay online during the first install.</td></tr><tr><td>Windows 7, 8 or 8.1</td><td>Not supported. The installer stops.</td><td>Use Windows 10 or later.</td></tr></tbody></table></div><p>More: <a href="/docs/getting-started.html">Getting started</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="licence">3. Licence and activation</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><strong>Please enter a licence key</strong>, or the Continue button is disabled</td><td>A key needs at least 10 characters.</td><td>Paste the full key.</td></tr><tr><td>Activation is refused</td><td>The key is already used on another device.</td><td>Ask support to move it. See <a href="/docs/licensing.html">Licences, activation &amp; renewal</a>.</td></tr><tr><td><strong>Couldn't reach the licence server</strong></td><td>No internet.</td><td>Connect to the internet, then press <strong>Re-check now</strong> in <strong>Settings</strong> &rarr; <strong>Licence &amp; Sync</strong>.</td></tr><tr><td><strong>Licence expired</strong></td><td>The licence period has ended.</td><td>Renew it from your dashboard, then press <strong>Re-check now</strong>.</td></tr><tr><td><strong>Licence suspended</strong> / <strong>Licence revoked</strong></td><td>The Diwan team has suspended or revoked it.</td><td><a href="/contact.html">Contact support</a>.</td></tr><tr><td><strong>Licence belongs to another device</strong></td><td>The key is bound to a different computer.</td><td>Ask support to move it.</td></tr><tr><td><strong>Device clock is wrong</strong></td><td>The clock is set back or earlier than the licence issue time.</td><td>Correct the date and time, or connect and re-check.</td></tr><tr><td><strong>Licence check-in required</strong></td><td>The counter stayed offline too long.</td><td>Connect to the internet and press <strong>Re-check now</strong>.</td></tr></tbody></table></div><p>While a licence problem lasts, billing, refunds and kitchen tokens are paused. Your data is safe and nothing is deleted.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="signin">4. Sign-in and PINs</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><strong>Incorrect PIN</strong></td><td>Wrong PIN for that account.</td><td>Try again. The Owner or an Admin can reset a staff PIN in <strong>Users</strong>.</td></tr><tr><td><strong>PIN must be 4-6 digits</strong></td><td>PIN length or characters are wrong.</td><td>Use only digits, 4 to 6 of them.</td></tr><tr><td><strong>Too many incorrect attempts. Try again in 30 seconds.</strong></td><td>5 wrong tries in a row. The wait doubles each time, up to 15 minutes.</td><td>Wait, or restart the app, then enter the correct PIN.</td></tr><tr><td>A staff member cannot sign in at all</td><td>The account may be deactivated, or your plan only allows the Owner to sign in.</td><td>Check <strong>Users</strong> for <strong>Deactivated</strong>. See <a href="/pricing.html">Pricing</a> for plan limits.</td></tr><tr><td><strong>Enter the area PIN</strong> every time</td><td>Reports, Attendance, Expenses, Salary and Employees always ask.</td><td>Type the area PIN and click <strong>Unlock</strong>.</td></tr></tbody></table></div><p>More: <a href="/docs/staff.html">Users, roles, employees &amp; shifts</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="billing">5. Billing and printing</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><strong>&lt;item&gt; is out of stock</strong></td><td>The item's stock is zero.</td><td>Restock it in Inventory.</td></tr><tr><td><strong>No item matches</strong> a code</td><td>The barcode is not on any item.</td><td>Check the code or add the item.</td></tr><tr><td><strong>Choose a customer before selling on credit.</strong></td><td>Pay later needs a customer.</td><td>Choose a customer, then continue.</td></tr><tr><td><strong>&lt;amount&gt; still to allocate</strong> / <strong>Payments are &lt;amount&gt; over the total</strong></td><td>Split payments do not equal the bill.</td><td>Adjust the amounts until they match.</td></tr><tr><td>Selling is refused: no open shift</td><td>A shift must be open to sell.</td><td>Enter the <strong>Opening balance</strong> and click <strong>Start Shift</strong>.</td></tr><tr><td>Billing, refunds and kitchen tokens are paused</td><td>A licence problem.</td><td>See Licence and activation above.</td></tr><tr><td>Receipt will not print</td><td>No printer is set up or it is unreachable. Receipts then fall back to <strong>Save as PDF</strong>.</td><td>Set the printer up in <strong>Settings</strong> &rarr; <strong>Printer</strong>. See <a href="/docs/settings.html#printer">Settings</a>.</td></tr><tr><td>Receipts wrap or are cut off</td><td>The paper width does not match.</td><td>Run <strong>Print width test</strong> in <strong>Settings</strong> &rarr; <strong>Printer</strong>.</td></tr><tr><td>No kitchen token prints</td><td>Items have no kitchen counter, or none are set up.</td><td>Add kitchen counters in <strong>Settings</strong> &rarr; <strong>Modules</strong> and assign them to items.</td></tr></tbody></table></div><p>More: <a href="/docs/billing.html">Billing &amp; checkout</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="sync">6. Sync and counters</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><strong>Not enough stock across the business</strong></td><td>Another counter sold it first.</td><td>Reduce the quantity or restock.</td></tr><tr><td><strong>This counter can't reach the business server&hellip; Sales are set to stop while offline</strong></td><td>The counter is offline and the business rule is <strong>Stop selling until it reconnects</strong>.</td><td>Restore the internet connection, or change the rule in <strong>Business &amp; counters</strong>.</td></tr><tr><td><strong>Disconnect refused: N change(s) have not reached the business yet</strong></td><td>Unsent changes.</td><td>Click <strong>Sync now</strong>, then disconnect.</td></tr><tr><td><strong>Looking for &lt;Main&gt; on this network</strong></td><td>The Main Counter is off or on another network.</td><td>Switch it on and join the same network.</td></tr><tr><td><strong>Both must use the same licence (and the same clock time, give or take 15 minutes)</strong></td><td>A different licence or a wrong clock.</td><td>Check both.</td></tr><tr><td>A <strong>Needs a look</strong> entry</td><td>Two counters created the same name or barcode.</td><td>Rename one, then sync.</td></tr><tr><td><strong>Sync problem</strong></td><td>See the chip's tooltip.</td><td>Fix the reason and sync again.</td></tr></tbody></table></div><p>More: <a href="/docs/multi-counter.html#trouble">Multiple counters &amp; sync</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="reports">7. Reports</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>A report tab shows a lock and <strong>Not in your plan</strong></td><td>Your plan does not include advanced reports.</td><td>See <a href="/pricing.html">Pricing</a>.</td></tr><tr><td>A tab is missing</td><td><strong>Table Wise Sales</strong> needs Tables on; <strong>Deliveries</strong> needs Delivery on.</td><td>Switch the module on in <strong>Settings</strong> &rarr; <strong>Modules</strong>.</td></tr><tr><td>Reports asks for a PIN</td><td>It is behind the area PIN.</td><td>Enter it and click <strong>Unlock</strong>.</td></tr><tr><td>No print icon on a refund</td><td>Only the Owner and Admins can print refund receipts.</td><td>Use the PDF icon, or ask an Owner or Admin.</td></tr><tr><td><strong>Showing the latest 2000</strong></td><td>The Order Profit tab lists up to 2,000 sales.</td><td>Narrow the date range.</td></tr><tr><td>Online dashboard is empty</td><td>No sales have synced yet.</td><td>Activate the licence, ring up a sale and click <strong>Sync Now</strong> in <strong>Settings</strong> &rarr; <strong>Licence &amp; Sync</strong>.</td></tr></tbody></table></div><p>More: <a href="/docs/reports.html">Dashboard &amp; reports</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="faq">8. FAQ</h2>
+<h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Does Diwan work offline?</h3><p>Yes. You need the internet once to activate the licence. After that the till checks its saved licence on every launch without waiting for the network, and you can keep selling. If a counter stays offline too long it asks for a licence check-in: connect to the internet and press <strong>Re-check now</strong>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Can I move Diwan to a new PC?</h3><p>Yes. One key is bound to one device at a time, so ask support to move it from the <a href="/contact.html">Contact page</a> (choose <strong>Device change</strong>). It is usually done within a business day. Then install, activate and, for a multi-counter business, choose <strong>Replace with the business data</strong>. See <a href="/docs/multi-counter.html#reinstall">Reinstalling or replacing a PC</a>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">How do updates work?</h3><p>See <a href="/docs/licensing.html#updates">Licences, activation &amp; renewal</a>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Is there a refund?</h3><p>You can get a full refund within 14 days if your key has not been activated. Read the <a href="/refund-policy.html">Refund Policy</a>, then send a request from the <a href="/contact.html">Contact page</a>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Does a licence problem delete my data?</h3><p>No. It pauses billing, refunds and kitchen tokens only. Your records stay on the device.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">How many counters can I connect?</h3><p>It depends on your licence's device slots. See <a href="/pricing.html">Pricing</a>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">When is support available?</h3><p>Monday to Saturday, 10:00 to 19:00 PKT. Send a message from the <a href="/contact.html">Contact page</a>; we reply within one business day.</p>
+
+          <div class="mt-14 grid grid-cols-2 gap-4 max-xs:grid-cols-1"><a class="group flex flex-col gap-1 rounded-md border border-line bg-surface px-5 py-4 transition-colors duration-200 ease-diwan hover:border-line-hi" href="/docs/multi-counter.html"><span class="text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Previous</span><span class="text-[.95rem] font-semibold text-ink">Multiple counters &amp; sync</span></a></div>
+
+          <div class="mt-10 rounded-md border border-line bg-surface p-5 [&_p]:mb-0">
+            <p><strong>Still stuck?</strong> <a href="/contact.html">Contact support</a> &mdash; we reply within one business day (Monday to Saturday, 10:00am&ndash;7:00pm PKT).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-elevated py-14 pb-8">
+    <div class="mx-auto w-full max-w-[1180px] px-[clamp(1.25rem,4vw,2rem)]">
+      <div class="grid gap-10 grid-cols-[1.4fr_1fr_1fr_1.3fr] max-[860px]:grid-cols-2 max-[860px]:gap-8 max-xs:grid-cols-1">
+        <div class="max-[860px]:col-span-2">
+          <a class="mb-[.9rem] inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28">
+            Diwan
+          </a>
+          <p class="max-w-[34ch] text-[.88rem] leading-[1.7] text-muted">
+            Keyboard-first point of sale for retail, restaurants and pharmacies.
+            Monthly plans, works offline.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Product</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/products.html">Products &amp; Editions</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pricing.html">Pricing</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/features.html">Features</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/restaurant-pos.html">For restaurants</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/retail-pos.html">For retail shops</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pharmacy-pos.html">For pharmacies</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/support.html">Docs &amp; Support</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/#download">Download</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/blog/introducing-diwan-pos.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Legal</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/privacy.html">Privacy Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/refund-policy.html">Refund Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/service-delivery.html">Service Delivery</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Contact</h2>
+          <address class="not-italic text-[.88rem] leading-[1.75] text-muted [&_a]:inline">
+            Diwan — operated by Hamza Waheed<br>
+            I-10/2, Islamabad 44000<br>
+            Islamabad Capital Territory, Pakistan<br>
+            <a class="hover:text-accent" href="tel:+923143288112">0314 3288112</a><br>
+            <a class="hover:text-accent" href="mailto:hamzawaheed057@gmail.com">hamzawaheed057@gmail.com</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[.82rem] text-faint">
+        <p>&copy; 2026 Diwan. Operated by Hamza Waheed, sole proprietor.</p>
+        <p><a class="hover:text-accent" href="/contact.html">Contact</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing &amp; checkout — Diwan POS docs</title>
+  <meta name="description" content="How to ring up sales in Diwan POS: search and scan, discounts and offers, payment methods, receipts, refunds, shifts and keyboard shortcuts.">
+  <link rel="canonical" href="https://diwan.codehunts.co.uk/docs/billing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diwan POS">
+  <meta property="og:title" content="Billing &amp; checkout — Diwan POS docs">
+  <meta property="og:description" content="How to ring up sales in Diwan POS: search and scan, discounts and offers, payment methods, receipts, refunds, shifts and keyboard shortcuts.">
+  <meta property="og:url" content="https://diwan.codehunts.co.uk/docs/billing.html">
+  <meta property="og:image" content="https://diwan.codehunts.co.uk/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diwan POS — run your counter at the speed of typing">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://diwan.codehunts.co.uk/docs/billing.html#webpage",
+          "url": "https://diwan.codehunts.co.uk/docs/billing.html",
+          "name": "Billing & checkout — Diwan POS docs",
+          "description": "How to ring up sales in Diwan POS: search and scan, discounts and offers, payment methods, receipts, refunds, shifts and keyboard shortcuts.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://diwan.codehunts.co.uk/#website"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://diwan.codehunts.co.uk/assets/og-image.jpg"
+          },
+          "breadcrumb": {
+            "@id": "https://diwan.codehunts.co.uk/docs/billing.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://diwan.codehunts.co.uk/docs/billing.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://diwan.codehunts.co.uk/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Docs",
+              "item": "https://diwan.codehunts.co.uk/docs/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Billing & checkout",
+              "item": "https://diwan.codehunts.co.uk/docs/billing.html"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <meta name="theme-color" content="#0A0F0D">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+</head>
+<body>
+  <a class="absolute -left-[9999px] z-[100] rounded-sm bg-accent px-[1.1rem] py-[.7rem] text-accent-ink focus:left-[clamp(1.25rem,4vw,2rem)] focus:top-3" href="#main">Skip to content</a>
+
+    <header class="group/nav sticky top-0 z-50 px-[clamp(.75rem,3vw,1.5rem)] pt-3" id="nav">
+      <div
+        class="relative mx-auto flex w-full max-w-[1180px] items-center gap-3 rounded-full border border-line/70 bg-canvas/70 py-2 pr-2 pl-5 shadow-[inset_0_1px_0_rgb(255_255_255/.04)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ease-diwan group-data-[stuck=true]/nav:border-line-hi group-data-[stuck=true]/nav:bg-surface/80 group-data-[stuck=true]/nav:shadow-[0_18px_40px_-24px_rgb(0_0_0/.8),inset_0_1px_0_rgb(255_255_255/.05)] max-[480px]:pl-4"
+      >
+        <div class="flex flex-1">
+          <a class="brand inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28" />
+            Diwan
+          </a>
+        </div>
+
+        <nav
+          class="flex items-center gap-0.5 transition-[opacity,translate] duration-200 ease-diwan max-[960px]:absolute max-[960px]:inset-x-0 max-[960px]:top-[calc(100%+.6rem)] max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-1 max-[960px]:rounded-3xl max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-2 max-[960px]:shadow-[0_30px_60px_-24px_rgb(0_0_0/.85)] max-[960px]:backdrop-blur-xl max-[960px]:starting:-translate-y-2 max-[960px]:starting:opacity-0"
+          id="nav-links"
+          aria-label="Primary"
+        >
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/">Home</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/features.html">Features</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/pricing.html">Pricing</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/contact.html">Contact</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base min-[961px]:hidden" href="/auth/login.html">Log in</a>
+          <a class="mt-1 rounded-2xl bg-accent px-4 py-3 text-center text-base font-semibold text-accent-ink transition-colors hover:bg-accent-hi sm:hidden" href="/pricing.html">Get Started</a>
+        </nav>
+
+        <div class="flex items-center justify-end gap-1.5 min-[961px]:flex-1">
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:text-ink max-[960px]:hidden" href="/auth/login.html">Log in</a>
+          <a
+            class="group/cta inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[.9rem] font-semibold text-accent-ink shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_8px_24px_-12px_var(--color-accent)] transition duration-200 ease-diwan hover:-translate-y-px hover:bg-accent-hi hover:shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_12px_30px_-10px_var(--color-accent)] max-sm:hidden"
+            href="/pricing.html"
+          >
+            Get Started
+            <svg class="transition-transform duration-200 ease-diwan group-hover/cta:translate-x-0.5" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button
+            class="group/menu hidden size-10 cursor-pointer place-items-center rounded-full border border-line bg-surface p-0 text-ink transition-colors duration-200 ease-diwan hover:border-line-hi max-[960px]:inline-grid"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45" d="M3 5h12" />
+              <path class="transition-opacity duration-200 group-aria-expanded/menu:opacity-0" d="M3 9h12" />
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45" d="M3 13h12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+  <main id="main">
+    <section class="border-t border-line py-[clamp(2.5rem,6vw,4.5rem)]">
+      <div class="mx-auto grid w-full max-w-[1180px] grid-cols-[250px_minmax(0,1fr)] gap-12 px-[clamp(1.25rem,4vw,2rem)] max-[960px]:grid-cols-1 max-[960px]:gap-8">
+<nav class="sticky top-24 self-start max-[960px]:static max-[960px]:rounded-md max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-3" aria-label="Documentation">
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/">Documentation home</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Get started</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/getting-started.html">Getting started</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/account.html">Your online account</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/business-back-office.html">Business back office</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/licensing.html">Licences, activation &amp; renewal</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Using Diwan POS</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" aria-current="page" href="/docs/billing.html">Billing &amp; checkout</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/tables-orders.html">Tables, orders, kitchen &amp; delivery</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/inventory.html">Inventory &amp; purchasing</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/customers-ledger.html">Customers, ledger &amp; expenses</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/staff.html">Users, roles, employees &amp; shifts</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/reports.html">Dashboard &amp; reports</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/settings.html">Settings</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Advanced</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/multi-counter.html">Multiple counters &amp; sync</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Help</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+  </ul>
+</nav>
+
+        <article class="doc min-w-0 max-w-[78ch]">
+          <p class="mb-2 text-[.82rem] text-faint"><a href="/">Home</a> &rsaquo; <a href="/docs/">Docs</a> &rsaquo; Billing &amp; checkout</p>
+          <h1 class="mb-[.6rem] text-[clamp(1.8rem,4vw,2.6rem)] tracking-[-.03em]">Billing & checkout</h1>
+          <p class="mb-8 border-b border-line pb-6 text-[1rem] text-muted">Everything you need to take a sale at the till, from adding the first item to printing the receipt, plus refunds, shifts and the full keyboard shortcut list.</p>
+
+          <div class="mb-10 rounded-md border border-line bg-surface px-6 py-5">
+            <p class="mb-3 text-[.8rem] font-semibold text-muted">On this page</p>
+            <ol class="pl-[1.1rem]"><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#layout">The Billing screen</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#add">Add items to the cart</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#cart">Quantities, notes and removing lines</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#pricing">Discounts, tax and offers</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#customer">Attach a customer</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#payment">Take payment</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#receipts">Receipts</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#refunds">Refunds</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#shifts">Shifts at the till</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#shortcuts">Keyboard shortcuts</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#messages">Messages and fixes</a></li></ol>
+          </div>
+
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="layout">1. The Billing screen</h2>
+<p>Billing is where you build and settle a sale. The left side is the catalogue: the <strong>Billing</strong> header, category pills, the search bar and the item grid. The right side is the checkout: the sale or order number, the customer line, the order-type row (when the Tables module is on), the cart, the totals box, the discount field, the payment buttons and the action buttons.</p><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Totals row</th><th scope="col">When it appears</th></tr></thead><tbody><tr><td><strong>Subtotal</strong></td><td>Only when it differs from the total.</td></tr><tr><td><strong>Tax</strong> (N%)</td><td>Always, using the rate set in setup. Can be switched off for one sale.</td></tr><tr><td><strong>Service</strong> (N%)</td><td>Restaurants only. The rate is set in <strong>Settings</strong> &rarr; <strong>Checkout</strong>.</td></tr><tr><td><strong>Discount</strong>, <strong>Offer</strong></td><td>When an order discount or a buy-and-get-free offer applies.</td></tr><tr><td><strong>Delivery fee</strong></td><td>When the order is a delivery with a charge.</td></tr><tr><td><strong>Total amount</strong></td><td>What the customer pays.</td></tr></tbody></table></div><p>On Android the checkout opens as a bottom sheet from a floating cart button, and keyboard billing is not available.</p><p><strong>Who can do this:</strong> Owner, Admin and Cashier can bill. Refunds are for the Owner and Admin only (see <a href="#refunds">Refunds</a>). Some controls only appear when a module is on in <strong>Settings</strong> &rarr; <strong>Modules</strong>: Tables, Shifts, Customers and Delivery.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="add">2. Add items to the cart</h2>
+<h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Search or scan</h3><ol class="list-decimal"><li>Click the search bar (<strong>Search products or scan a barcode&hellip;</strong>) and type a name, or scan a barcode. Search starts a moment after you stop typing and covers the whole catalogue, not just the selected category. While you search, the heading reads <strong>Search results</strong>.</li><li>Press <kbd>Enter</kbd> to add the top result. A barcode scanner types the code and presses <kbd>Enter</kbd> for you, so it works the same way.</li><li>Press <kbd>Esc</kbd> to clear the search box.</li></ol><p>If the item has no stock you see <strong>&lt;name&gt; is out of stock</strong>. If nothing matches the code you see <strong>No item matches &lt;code&gt;</strong>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Quick items and categories</h3><p>Tap a card or its <strong>Add to Cart</strong> button to add one. The button is disabled when the item is out of stock. Cards can carry the badges <strong>Out of stock</strong>, <strong>Deal</strong> and <strong>Best seller</strong>.</p><ul class="list-disc"><li><strong>Category pills</strong> filter the grid: <strong>All</strong>, one pill per active category, and <strong>Deals</strong> when at least one deal exists.</li><li><strong>Best sellers</strong> are the five items with the most sales in the last 30 days. On Android there is also a best-seller filter.</li><li><strong>Topping items</strong> are hidden from the menu grid (search still finds them). Adding an item that has a topping group opens the topping picker.</li></ul><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Outside items (not on the menu)</h3><ol class="list-decimal"><li>Click <strong>Outside item</strong> beside the products heading, or press <kbd>Ctrl</kbd>+<kbd>O</kbd> (<kbd>&#8984;</kbd>+<kbd>O</kbd> on a Mac).</li><li>Enter a <strong>Name</strong> (up to 80 characters) and a <strong>Price</strong>.</li><li>Click <strong>Add to bill</strong>. It becomes an ordinary cart line and prints on the receipt.</li></ol><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Items sold by amount</h3><p>Items sold by weight or volume go into the cart at quantity 0 until you enter an amount.</p><ol class="list-decimal"><li>Add the item. Select its cart line (click it or use the arrow keys).</li><li>Press <kbd>Enter</kbd> with nothing typed. The <strong>&lt;name&gt; &mdash; by amount</strong> window opens and shows the price <strong>per &lt;unit&gt;</strong>.</li><li>Type the money amount in <strong>Amount (&lt;currency&gt;)</strong>. A live line shows the quantity it works out to.</li><li>Click <strong>Add to Cart</strong> (or press <kbd>Enter</kbd>). The amount replaces the quantity; it is not added to it.</li></ol><p>If the quantity is more than you have, you see <strong>Only X in stock &mdash; this will be capped.</strong> The smallest by-amount quantity is 0.01. Press <kbd>Esc</kbd> to cancel.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Weight-scale barcodes</h3><p>If your shop uses scale labels that carry a weight or price, set the layout once in <strong>Settings</strong> &rarr; <strong>Checkout</strong> &rarr; <strong>Weight-scale barcodes</strong>: <strong>Prefix</strong> (up to 3 digits), <strong>Item code digits</strong> (3 to 6), <strong>Embedded value</strong> (<strong>Weight</strong> or <strong>Price</strong>) and <strong>Decimals</strong> (0 to 3). Diwan matches the item code against each item's quick code. This applies only to 13-digit codes that are not an item's own barcode. If nothing decodes, the top search result is added instead.</p><div class="mb-7 rounded-md border border-accent-dim bg-glow-soft p-5 [&_p]:mb-0 [&_p]:text-ink [&_p+p]:mt-3"><p><strong>Tip.</strong> Give each item a quick code (see <a href="/docs/inventory.html#add-item">Inventory &amp; purchasing</a>) and you can bill by typing digits on the keyboard. See <a href="#shortcuts">Keyboard shortcuts</a>.</p></div>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="cart">3. Quantities, notes and removing lines</h2>
+<ul class="list-disc"><li><strong>Quantity:</strong> use the <strong>&minus;</strong> and <strong>+</strong> buttons on a line. Pressing <strong>&minus;</strong> at quantity 1 removes the line. <strong>+</strong> stops at the stock on hand. A normal item cannot go below 1.</li><li><strong>Line note:</strong> click the pencil button (<strong>Add a note to &lt;name&gt;</strong>, or <strong>Edit note for &lt;name&gt;</strong>). Notes belong to one line. For by-amount lines the same window also lets you set the decimal quantity.</li><li><strong>Remove:</strong> click the trash button (<strong>Remove &lt;name&gt; from cart</strong>).</li><li><strong>Product discount:</strong> an item with its own discount shows <strong>N% off applied</strong> with the list price struck through.</li></ul>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="pricing">4. Discounts, tax and offers</h2>
+<h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Order discount</h3><ol class="list-decimal"><li>In the totals box, find <strong>Add discount</strong>.</li><li>Choose <strong>Amt</strong> (a money amount) or <strong>%</strong> (a percentage). Changing the mode resets the value to 0.</li><li>Type the value.</li></ol><p>The discount can never be negative and never be more than the subtotal after offers. It comes off before tax, so tax and service are worked out on the reduced amount.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Tax and service for one sale</h3><p>Click the <strong>Tax (N%)</strong> or <strong>Service (N%)</strong> switch in the totals box to leave it off for this sale only. The rates themselves come from setup and <strong>Settings</strong> &rarr; <strong>Checkout</strong>; service applies to restaurants only.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Product discounts, offers and deals at the till</h3><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">What</th><th scope="col">What you see</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Product discount</td><td><strong>N% off applied</strong> on the line, list price struck through.</td><td>Set per item in Inventory.</td></tr><tr><td>Buy X, get Y free</td><td>An <strong>Offer</strong> row in the totals.</td><td>Same-item offers give the free units for each full set of buy plus free. Offers on another item give that item free, limited by its remaining stock. By-amount items are excluded. The offer is never more than the subtotal.</td></tr><tr><td>Deal</td><td>A <strong>Deal</strong> badge on the card with a summary such as &ldquo;1&times; Burger, 2&times; Fries&rdquo;, and a <strong>Deal</strong> tag in the cart.</td><td>A deal can be limited to certain weekdays and hours. Outside them it disappears from the grid. If you try to add one anyway you see <strong>&lt;name&gt; is not available right now.</strong></td></tr></tbody></table></div><p>How to create these is covered in <a href="/docs/inventory.html">Inventory &amp; purchasing</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="customer">5. Attach a customer</h2>
+<p>Click the pencil button on the customer line.</p><ul class="list-disc"><li><strong>Customers module on:</strong> the button is <strong>Choose customer</strong>. The <strong>Customer</strong> window (<strong>Attach a customer to this sale</strong>) lets you search, or create a new customer on the spot. The header shows the phone number and <strong>owes &lt;amount&gt;</strong> when there is a balance.</li><li><strong>Customers module off:</strong> the button is <strong>Edit customer name</strong> and opens a name field (<strong>Counter Sale</strong> by default). <kbd>Enter</kbd> saves and <kbd>Esc</kbd> cancels. The name is only a label.</li></ul><p>Click the <strong>X</strong> (<strong>Remove customer</strong>) to detach them.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="payment">6. Take payment</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Method</th><th scope="col">How it works</th></tr></thead><tbody><tr><td><strong>Cash</strong></td><td>Type the amount in <strong>Cash Received</strong>, or tap a quick-cash button. <strong>Exact</strong> resets it to the exact total. A live line shows <strong>Change to Return:</strong> or <strong>Remaining Due:</strong>. The quick buttons come from <strong>Settings</strong> &rarr; <strong>Checkout</strong> &rarr; <strong>Cash buttons at checkout</strong> (a comma-separated list). Without that setting, Diwan suggests round amounts.</td></tr><tr><td><strong>Card</strong></td><td>Select it and complete the sale.</td></tr><tr><td><strong>Other</strong></td><td>For any payment that is not cash or card.</td></tr><tr><td><strong>Split</strong></td><td>Pay one bill with several methods. Add rows of method (<strong>Cash</strong>, <strong>Card</strong>, <strong>Other</strong>, <strong>Pay later</strong>) and amount. The rows must add up to the payable total exactly.</td></tr><tr><td><strong>Pay later</strong></td><td>Sell on credit to a customer. Needs the Customers module and an attached customer. The due date defaults to 7 days.</td></tr><tr><td><strong>Platform</strong></td><td>Set automatically when you choose third-party delivery. See <a href="/docs/tables-orders.html#third-party">Tables, orders, kitchen &amp; delivery</a>.</td></tr></tbody></table></div><p>Clearing the cart resets <strong>Split</strong> and <strong>Pay later</strong> back to <strong>Cash</strong>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Complete the sale</h3><ol class="list-decimal"><li>Check the totals and choose the payment method.</li><li><strong>Retail:</strong> click <strong>Complete sale</strong>, or <strong>Complete &amp; print</strong> to also open the receipt and print it. <strong>Restaurant:</strong> click <strong>Place order</strong>. A confirmation (<strong>Place this order?</strong> or <strong>Complete this sale?</strong>) lists the items, total, payment and change. Choose to place, place and print, or cancel.</li><li>A notice such as <strong>Sale complete &mdash; Sale #N &middot; Change &lt;amount&gt;</strong> (or <strong>Order placed</strong>) shows for 5 seconds. The cart clears and stock updates.</li></ol><p>While the sale is being saved the button reads <strong>Completing sale&hellip;</strong> or <strong>Placing order&hellip;</strong> and a second press is ignored, so a sale cannot be recorded twice.</p><p>When you settle an order you resumed from Active Orders, a takeaway order is then marked served automatically. If that step fails you see <strong>Payment recorded, but order #N couldn't be marked served</strong>; mark it served from <strong>Active Orders</strong>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="receipts">7. Receipts</h2>
+<p>After <strong>Complete &amp; print</strong> the <strong>Sale complete</strong> window shows the receipt and prints once automatically. It offers two buttons:</p><ul class="list-disc"><li><strong>Print (thermal)</strong> sends it to your receipt printer. The message <strong>Sent to thermal printer.</strong> confirms it.</li><li><strong>Save as PDF</strong> saves an 80 mm-wide PDF.</li></ul><p><kbd>Enter</kbd> prints and <kbd>Esc</kbd> closes. The receipt carries your logo (if set), the order type, date, a PAID or UNPAID stamp, customer and rider text, items, discount and offer, tax, service, total, payment, change and your footer text.</p><div class="mb-7 rounded-md border border-accent-dim bg-glow-soft p-5 [&_p]:mb-0 [&_p]:text-ink [&_p+p]:mt-3"><p><strong>Tip.</strong> Choose your printer in <strong>Settings</strong> &rarr; <strong>Printer</strong> (Owner or Admin). If no printer is set up or reachable, receipts fall back to <strong>Save as PDF</strong>. Use <strong>Print width test</strong> there to check how many characters fit on a line. Design the receipt in <strong>Settings</strong> &rarr; <strong>Receipt design</strong>.</p></div>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="refunds">8. Refunds</h2>
+<p><strong>Who can do this:</strong> Owner and Admin only. The <strong>Refund</strong> button in the Billing header is hidden from other roles.</p><ol class="list-decimal"><li>Click <strong>Refund</strong>.</li><li><strong>Find a Sale to Refund:</strong> search by receipt number, order number or date (<code>YYYY-MM-DD</code>). Up to 30 results are listed. Click the sale.</li><li><strong>Refund Receipt &lt;no&gt;:</strong> earlier refunds on this sale are listed with print and PDF buttons. Each line shows <strong>&lt;qty&gt; of &lt;qty&gt; refundable</strong> and <strong>(N already refunded)</strong>. Enter the quantity to refund per line, from 0 up to the refundable amount. A line with nothing left to refund is disabled.</li><li>Optionally write a <strong>Reason (optional)</strong>. The <strong>Total Refund</strong> line includes each line's share of the original sale discount.</li><li>Click <strong>Confirm Refund</strong> (<strong>Refunding&hellip;</strong> while it saves). Use <strong>Back</strong> to change the sale.</li><li><strong>Refund Complete</strong> shows <strong>Refund &lt;no&gt; recorded</strong> and <strong>Stock has been restored for the refunded quantities.</strong> Click <strong>Print</strong> or <strong>PDF</strong> for the refund slip, then <strong>Done</strong>.</li></ol><p>If printing fails you see the error followed by <strong>you can download the PDF instead</strong>. The system re-checks quantities when you confirm, so you cannot refund more than was sold.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="shifts">9. Shifts at the till</h2>
+<p>When the Shifts module is on, opening Billing shows a shift prompt every time. Selling is refused without an open shift.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Open a shift</h3><ol class="list-decimal"><li>Enter the cash float in <strong>Opening balance (&lt;currency&gt;)</strong>.</li><li>Click <strong>Start Shift</strong>.</li></ol><p>This step cannot be skipped. <strong>Leave billing</strong> exits Billing instead. The header then shows <strong>Shift #N</strong>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Continue or close a shift</h3><p>If a shift is already open you choose <strong>Continue shift</strong> or <strong>Close shift</strong>.</p><ol class="list-decimal"><li>Choose <strong>Close shift</strong>.</li><li>Enter the cash you counted in the drawer.</li><li>Review the summary: <strong>Opening Balance</strong>, <strong>Cash Sale</strong>, <strong>Card Sale</strong>, <strong>Credit Sale</strong>, <strong>Other Sale</strong>, <strong>Discount Today</strong>, <strong>Refund Today</strong>, <strong>Total Sale</strong>, <strong>Expected Cash</strong>, <strong>Declared Amount</strong> and <strong>Short / Over</strong>.</li><li>Confirm with <strong>Close &amp; print</strong>. The shift record prints right after closing and the result reads <strong>Shift Closed</strong>.</li></ol><div class="mb-7 rounded-md border border-line-hi bg-surface p-5 [&_p]:mb-0 [&_p]:text-ink [&_p+p]:mt-3"><p><strong>Important.</strong> A closed shift takes no more sales. Owners and Admins review past shifts on the <strong>Shifts</strong> screen; see <a href="/docs/staff.html">Users, roles, employees &amp; shifts</a>.</p></div>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="shortcuts">10. Keyboard shortcuts</h2>
+<p>Keyboard billing works on desktop only. Press <kbd>?</kbd> on the Billing screen for an on-screen list. Rows for Tables or retail-only features are hidden when they do not apply. On a Mac use <kbd>&#8984;</kbd> in place of <kbd>Ctrl</kbd>.</p><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Keys</th><th scope="col">Action</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><kbd>?</kbd></td><td>Show or hide the shortcut list</td><td>Not while typing in a field.</td></tr><tr><td><kbd>0</kbd>&ndash;<kbd>9</kbd>, then <kbd>Enter</kbd></td><td>Add an item by barcode, then by quick code</td><td>Up to 6 digits. The digits clear after 3 seconds.</td></tr><tr><td><kbd>Esc</kbd></td><td>Clear the typed digits; close the help list</td><td></td></tr><tr><td><kbd>T</kbd>, a number, <kbd>Enter</kbd></td><td>Open table quick-select</td><td>Tables module on and no digits typed.</td></tr><tr><td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td><td>Move the active cart line</td><td></td></tr><tr><td><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td><td>Quantity of the active line &minus;1 / +1</td><td><kbd>&larr;</kbd> at quantity 1 removes the line.</td></tr><tr><td><kbd>Enter</kbd> on a line</td><td>Open by-amount entry</td><td>By-amount lines only, with nothing typed.</td></tr><tr><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>Remove the active cart line</td><td></td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Place order or complete the bill</td><td>Restaurants open the confirmation first; retail completes at once.</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Complete and print</td><td>Retail only.</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Print a kitchen token</td><td>Tables module on.</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Add an outside item</td><td></td></tr></tbody></table></div><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">When the shortcuts pause</h3><p>Keys are ignored while the cursor is in a text field, and <kbd>Ctrl</kbd>+<kbd>Enter</kbd> does nothing from the search box. Billing shortcuts also pause while any of these is open: a note window, the receipt, the place-order confirmation, the shift prompt, amount entry, the topping picker, the token window, Hold, the Active Orders drawer or the table picker.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Keys inside windows</h3><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Window</th><th scope="col">Keys</th></tr></thead><tbody><tr><td>Receipt</td><td><kbd>Enter</kbd> prints, <kbd>Esc</kbd> closes.</td></tr><tr><td>Print token</td><td><kbd>Enter</kbd> prints the selected counters, <kbd>Esc</kbd> closes.</td></tr><tr><td>Place this order? / Complete this sale?</td><td><kbd>Enter</kbd> places, <kbd>P</kbd> places and prints, <kbd>Esc</kbd> cancels.</td></tr><tr><td>By amount</td><td><kbd>Enter</kbd> adds the amount (or cancels if empty), <kbd>Esc</kbd> cancels.</td></tr><tr><td>Table quick-select</td><td><kbd>Enter</kbd> selects the table, <kbd>Esc</kbd> cancels.</td></tr><tr><td>Search bar</td><td><kbd>Enter</kbd> adds the top result, <kbd>Esc</kbd> clears.</td></tr><tr><td>Customer name field (retail)</td><td><kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels.</td></tr></tbody></table></div>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="messages">11. Messages and fixes</h2>
+<div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>&lt;name&gt; is out of stock</td><td>Receive or adjust stock first. See <a href="/docs/inventory.html">Inventory &amp; purchasing</a>.</td></tr><tr><td>No item matches &lt;code&gt;</td><td>Check the barcode or quick code. Add the item if it is new.</td></tr><tr><td>&lt;name&gt; is not available right now.</td><td>The deal is outside its hours or weekdays.</td></tr><tr><td>Choose a customer before selling on credit.</td><td>Attach a customer, then choose <strong>Pay later</strong>.</td></tr><tr><td>Enter how the bill is being paid</td><td>In <strong>Split</strong>, add at least one payment row.</td></tr><tr><td>&lt;amount&gt; still to allocate</td><td>The split rows add up to less than the total. Add the difference.</td></tr><tr><td>Payments are &lt;amount&gt; over the total</td><td>The split rows add up to more than the total. Reduce one.</td></tr><tr><td>Only X in stock &mdash; this will be capped.</td><td>The by-amount quantity exceeds stock; it will be reduced to what is on hand.</td></tr><tr><td>Table X doesn't exist</td><td>Check the table number in <strong>Tables</strong>.</td></tr><tr><td>Nothing to token yet &mdash; add items to the cart first.</td><td>Add items before pressing <kbd>Ctrl</kbd>+<kbd>K</kbd>.</td></tr><tr><td>Payment recorded, but order #N couldn't be marked served</td><td>Open <strong>Active Orders</strong> and mark it served.</td></tr><tr><td>Billing paused / lock screen</td><td>Your licence needs attention. See <a href="/docs/licensing.html">Licences, activation &amp; renewal</a>.</td></tr></tbody></table></div><p>For other problems see <a href="/docs/troubleshooting.html">Troubleshooting &amp; FAQ</a>.</p>
+
+          <div class="mt-14 grid grid-cols-2 gap-4 max-xs:grid-cols-1"><a class="group flex flex-col gap-1 rounded-md border border-line bg-surface px-5 py-4 transition-colors duration-200 ease-diwan hover:border-line-hi" href="/docs/licensing.html"><span class="text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Previous</span><span class="text-[.95rem] font-semibold text-ink">Licences, activation &amp; renewal</span></a><a class="group flex flex-col gap-1 rounded-md border border-line bg-surface px-5 py-4 transition-colors duration-200 ease-diwan hover:border-line-hi text-right" href="/docs/tables-orders.html"><span class="text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Next</span><span class="text-[.95rem] font-semibold text-ink">Tables, orders, kitchen &amp; delivery</span></a></div>
+
+          <div class="mt-10 rounded-md border border-line bg-surface p-5 [&_p]:mb-0">
+            <p><strong>Still stuck?</strong> <a href="/contact.html">Contact support</a> &mdash; we reply within one business day (Monday to Saturday, 10:00am&ndash;7:00pm PKT).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-elevated py-14 pb-8">
+    <div class="mx-auto w-full max-w-[1180px] px-[clamp(1.25rem,4vw,2rem)]">
+      <div class="grid gap-10 grid-cols-[1.4fr_1fr_1fr_1.3fr] max-[860px]:grid-cols-2 max-[860px]:gap-8 max-xs:grid-cols-1">
+        <div class="max-[860px]:col-span-2">
+          <a class="mb-[.9rem] inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28">
+            Diwan
+          </a>
+          <p class="max-w-[34ch] text-[.88rem] leading-[1.7] text-muted">
+            Keyboard-first point of sale for retail, restaurants and pharmacies.
+            Monthly plans, works offline.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Product</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/products.html">Products &amp; Editions</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pricing.html">Pricing</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/features.html">Features</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/restaurant-pos.html">For restaurants</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/retail-pos.html">For retail shops</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pharmacy-pos.html">For pharmacies</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/support.html">Docs &amp; Support</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/#download">Download</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/blog/introducing-diwan-pos.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Legal</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/privacy.html">Privacy Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/refund-policy.html">Refund Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/service-delivery.html">Service Delivery</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Contact</h2>
+          <address class="not-italic text-[.88rem] leading-[1.75] text-muted [&_a]:inline">
+            Diwan — operated by Hamza Waheed<br>
+            I-10/2, Islamabad 44000<br>
+            Islamabad Capital Territory, Pakistan<br>
+            <a class="hover:text-accent" href="tel:+923143288112">0314 3288112</a><br>
+            <a class="hover:text-accent" href="mailto:hamzawaheed057@gmail.com">hamzawaheed057@gmail.com</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[.82rem] text-faint">
+        <p>&copy; 2026 Diwan. Operated by Hamza Waheed, sole proprietor.</p>
+        <p><a class="hover:text-accent" href="/contact.html">Contact</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

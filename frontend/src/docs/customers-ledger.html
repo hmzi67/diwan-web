@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers, ledger &amp; expenses — Diwan POS docs</title>
+  <meta name="description" content="Manage customer accounts and pay-later balances, collect payments, read the ledger and record shop expenses in Diwan POS.">
+  <link rel="canonical" href="https://diwan.codehunts.co.uk/docs/customers-ledger.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diwan POS">
+  <meta property="og:title" content="Customers, ledger &amp; expenses — Diwan POS docs">
+  <meta property="og:description" content="Manage customer accounts and pay-later balances, collect payments, read the ledger and record shop expenses in Diwan POS.">
+  <meta property="og:url" content="https://diwan.codehunts.co.uk/docs/customers-ledger.html">
+  <meta property="og:image" content="https://diwan.codehunts.co.uk/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diwan POS — run your counter at the speed of typing">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://diwan.codehunts.co.uk/docs/customers-ledger.html#webpage",
+          "url": "https://diwan.codehunts.co.uk/docs/customers-ledger.html",
+          "name": "Customers, ledger & expenses — Diwan POS docs",
+          "description": "Manage customer accounts and pay-later balances, collect payments, read the ledger and record shop expenses in Diwan POS.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://diwan.codehunts.co.uk/#website"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://diwan.codehunts.co.uk/assets/og-image.jpg"
+          },
+          "breadcrumb": {
+            "@id": "https://diwan.codehunts.co.uk/docs/customers-ledger.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://diwan.codehunts.co.uk/docs/customers-ledger.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://diwan.codehunts.co.uk/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Docs",
+              "item": "https://diwan.codehunts.co.uk/docs/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Customers, ledger & expenses",
+              "item": "https://diwan.codehunts.co.uk/docs/customers-ledger.html"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <meta name="theme-color" content="#0A0F0D">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+</head>
+<body>
+  <a class="absolute -left-[9999px] z-[100] rounded-sm bg-accent px-[1.1rem] py-[.7rem] text-accent-ink focus:left-[clamp(1.25rem,4vw,2rem)] focus:top-3" href="#main">Skip to content</a>
+
+    <header class="group/nav sticky top-0 z-50 px-[clamp(.75rem,3vw,1.5rem)] pt-3" id="nav">
+      <div
+        class="relative mx-auto flex w-full max-w-[1180px] items-center gap-3 rounded-full border border-line/70 bg-canvas/70 py-2 pr-2 pl-5 shadow-[inset_0_1px_0_rgb(255_255_255/.04)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ease-diwan group-data-[stuck=true]/nav:border-line-hi group-data-[stuck=true]/nav:bg-surface/80 group-data-[stuck=true]/nav:shadow-[0_18px_40px_-24px_rgb(0_0_0/.8),inset_0_1px_0_rgb(255_255_255/.05)] max-[480px]:pl-4"
+      >
+        <div class="flex flex-1">
+          <a class="brand inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28" />
+            Diwan
+          </a>
+        </div>
+
+        <nav
+          class="flex items-center gap-0.5 transition-[opacity,translate] duration-200 ease-diwan max-[960px]:absolute max-[960px]:inset-x-0 max-[960px]:top-[calc(100%+.6rem)] max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-1 max-[960px]:rounded-3xl max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-2 max-[960px]:shadow-[0_30px_60px_-24px_rgb(0_0_0/.85)] max-[960px]:backdrop-blur-xl max-[960px]:starting:-translate-y-2 max-[960px]:starting:opacity-0"
+          id="nav-links"
+          aria-label="Primary"
+        >
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/">Home</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/features.html">Features</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/pricing.html">Pricing</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base" href="/contact.html">Contact</a>
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:text-ink max-[960px]:rounded-2xl max-[960px]:px-4 max-[960px]:py-3 max-[960px]:text-base min-[961px]:hidden" href="/auth/login.html">Log in</a>
+          <a class="mt-1 rounded-2xl bg-accent px-4 py-3 text-center text-base font-semibold text-accent-ink transition-colors hover:bg-accent-hi sm:hidden" href="/pricing.html">Get Started</a>
+        </nav>
+
+        <div class="flex items-center justify-end gap-1.5 min-[961px]:flex-1">
+          <a class="rounded-full px-3.5 py-2 text-[.9rem] text-muted whitespace-nowrap transition-colors duration-200 ease-diwan hover:text-ink max-[960px]:hidden" href="/auth/login.html">Log in</a>
+          <a
+            class="group/cta inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[.9rem] font-semibold text-accent-ink shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_8px_24px_-12px_var(--color-accent)] transition duration-200 ease-diwan hover:-translate-y-px hover:bg-accent-hi hover:shadow-[inset_0_1px_0_rgb(255_255_255/.25),0_12px_30px_-10px_var(--color-accent)] max-sm:hidden"
+            href="/pricing.html"
+          >
+            Get Started
+            <svg class="transition-transform duration-200 ease-diwan group-hover/cta:translate-x-0.5" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button
+            class="group/menu hidden size-10 cursor-pointer place-items-center rounded-full border border-line bg-surface p-0 text-ink transition-colors duration-200 ease-diwan hover:border-line-hi max-[960px]:inline-grid"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45" d="M3 5h12" />
+              <path class="transition-opacity duration-200 group-aria-expanded/menu:opacity-0" d="M3 9h12" />
+              <path class="origin-center transition duration-300 ease-diwan [transform-box:fill-box] group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45" d="M3 13h12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+  <main id="main">
+    <section class="border-t border-line py-[clamp(2.5rem,6vw,4.5rem)]">
+      <div class="mx-auto grid w-full max-w-[1180px] grid-cols-[250px_minmax(0,1fr)] gap-12 px-[clamp(1.25rem,4vw,2rem)] max-[960px]:grid-cols-1 max-[960px]:gap-8">
+<nav class="sticky top-24 self-start max-[960px]:static max-[960px]:rounded-md max-[960px]:border max-[960px]:border-line max-[960px]:bg-surface max-[960px]:p-3" aria-label="Documentation">
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/">Documentation home</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Get started</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/getting-started.html">Getting started</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/account.html">Your online account</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/business-back-office.html">Business back office</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/licensing.html">Licences, activation &amp; renewal</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Using Diwan POS</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/billing.html">Billing &amp; checkout</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/tables-orders.html">Tables, orders, kitchen &amp; delivery</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/inventory.html">Inventory &amp; purchasing</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" aria-current="page" href="/docs/customers-ledger.html">Customers, ledger &amp; expenses</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/staff.html">Users, roles, employees &amp; shifts</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/reports.html">Dashboard &amp; reports</a></li>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/settings.html">Settings</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Advanced</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/multi-counter.html">Multiple counters &amp; sync</a></li>
+  </ul>
+  <p class="mb-1 mt-5 px-3 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Help</p>
+  <ul>
+    <li><a class="block rounded-md px-3 py-1.5 text-[.88rem] text-muted transition-colors duration-200 ease-diwan hover:bg-surface-hi hover:text-ink aria-[current=page]:bg-surface-hi aria-[current=page]:font-semibold aria-[current=page]:text-ink" href="/docs/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+  </ul>
+</nav>
+
+        <article class="doc min-w-0 max-w-[78ch]">
+          <p class="mb-2 text-[.82rem] text-faint"><a href="/">Home</a> &rsaquo; <a href="/docs/">Docs</a> &rsaquo; Customers, ledger &amp; expenses</p>
+          <h1 class="mb-[.6rem] text-[clamp(1.8rem,4vw,2.6rem)] tracking-[-.03em]">Customers, ledger & expenses</h1>
+          <p class="mb-8 border-b border-line pb-6 text-[1rem] text-muted">How to run credit sales, collect what customers owe, see what you owe suppliers, and keep track of day-to-day expenses.</p>
+
+          <div class="mb-10 rounded-md border border-line bg-surface px-6 py-5">
+            <p class="mb-3 text-[.8rem] font-semibold text-muted">On this page</p>
+            <ol class="pl-[1.1rem]"><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#customers">The Customers screen</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#add">Add or edit a customer</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#credit">Pay-later (credit) sales</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#account">Customer account and statement</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#receive">Receive a payment</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#archive">Archive and restore</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#ledger">Ledger</a></li><li class="mb-[.35rem] text-[.88rem]"><a class="text-muted hover:text-accent" href="#expenses">Expenses</a></li></ol>
+          </div>
+
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="customers">1. The Customers screen</h2>
+<p>Customers keeps your customer accounts, what they owe you (pay-later or credit sales), overdue alerts, payments and statements. The screen appears when the Customers module is on in <strong>Settings</strong> &rarr; <strong>Modules</strong>.</p><p><strong>Who can do this:</strong> Owner, Admin and Cashier can open Customers, add and edit customers and receive payments. Archiving and restoring is for the Owner and Admin only.</p><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Summary card</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><strong>Owed to you</strong></td><td>The total your customers owe.</td></tr><tr><td><strong>Overdue</strong></td><td><strong>N bill(s) past their due date</strong>.</td></tr><tr><td><strong>Customers</strong></td><td>Active accounts, or including archived when that filter is on.</td></tr></tbody></table></div><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Payment alerts</h3><p>The <strong>Payment alerts</strong> panel lists up to six overdue sales: customer name, sale number, due date, amount and how late (for example <strong>5d late</strong>). If there are more you see <strong>and N more&hellip;</strong>. A sale is overdue when it was sold on pay later and its due date has passed.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Find customers</h3><ul class="list-disc"><li>Search by <strong>Search name, phone or email</strong>.</li><li>Tick <strong>Owing only</strong> to see customers with a balance.</li><li>Tick <strong>Show archived</strong> to include archived accounts.</li></ul><p>The table shows <strong>Customer</strong> (name and address), <strong>Contact</strong>, <strong>Balance</strong> (with the overdue part) and <strong>Actions</strong>: <strong>Receive</strong> (only when they owe you), <strong>Account</strong>, <strong>Edit</strong> and <strong>Archive</strong> or <strong>Restore</strong>. With no match you see <strong>No customers found.</strong></p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="add">2. Add or edit a customer</h2>
+<ol class="list-decimal"><li>Click <strong>Add customer</strong>, or <strong>Edit</strong> on a row. You can also add one while billing from the customer picker.</li><li>Enter the <strong>Name</strong>. It is the only required field. <strong>Phone</strong>, <strong>Email</strong>, <strong>Address</strong> and <strong>Notes</strong> are optional.</li><li>Click <strong>Add customer</strong> (or <strong>Save changes</strong>). <strong>Cancel</strong> closes without saving.</li></ol>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="credit">3. Pay-later (credit) sales</h2>
+<p>Debt is created at the till, not on the Customers screen.</p><ol class="list-decimal"><li>In Billing, attach the customer. See <a href="/docs/billing.html#customer">Billing &amp; checkout</a>.</li><li>Choose <strong>Pay later</strong> as the payment method, or use it as one row of a <strong>Split</strong>. The due date defaults to 7 days.</li><li>Complete the sale.</li></ol><p>The amount appears as that customer's balance. Without a customer you see <strong>Choose a customer before selling on credit.</strong></p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="account">4. Customer account and statement</h2>
+<p>Click <strong>Account</strong> on a customer. The top shows <strong>Balance</strong> and <strong>Overdue</strong> cards and a <strong>Receive payment</strong> button when they owe you. Two tabs follow:</p><ul class="list-disc"><li><strong>Pay-later bills:</strong> <strong>Sale #</strong>, <strong>Due</strong>, <strong>On credit</strong>, <strong>Paid</strong> and <strong>Outstanding</strong> (or <strong>Settled</strong>), with a <strong>Receive</strong> button on each open bill. With none you see <strong>No pay-later sales for this customer.</strong></li><li><strong>Statement:</strong> the customer's running history of bills and payments.</li></ul>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="receive">5. Receive a payment</h2>
+<ol class="list-decimal"><li>Click <strong>Receive</strong> beside the customer (or <strong>Receive payment</strong> / a bill's <strong>Receive</strong> in their account). The window is <strong>Receive payment &mdash; &lt;name&gt;</strong> and shows what they owe.</li><li>In <strong>Against</strong>, choose <strong>On account (oldest due first)</strong> or one specific bill (<strong>Sale #N &mdash; outstanding due &lt;date&gt;</strong>).</li><li>Enter the <strong>Amount</strong>, above zero. <strong>All</strong> fills in the full amount owed.</li><li>Choose the method and add a <strong>Note</strong> if you like.</li><li>Click <strong>Record payment</strong>.</li></ol><p>Cash you receive is counted in your open shift. A payment larger than the amount owed is refused. Customers who owe you can also be paid from the <a href="#ledger">Ledger</a>.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="archive">6. Archive and restore</h2>
+<p>Owner and Admin can click <strong>Archive</strong> on a customer to hide them from the active list, and <strong>Restore</strong> (with <strong>Show archived</strong> ticked) to bring them back. Archiving is refused while the customer still owes you money, so collect or settle the balance first.</p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="ledger">7. Ledger</h2>
+<p>The Ledger gives one view of what customers owe you (receivables) and what you owe suppliers (payables). <strong>Who can do this:</strong> Owner and Admin.</p><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Card</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><strong>Receivable</strong></td><td><strong>N customer(s) owe you</strong>.</td></tr><tr><td><strong>Overdue</strong></td><td><strong>N bill(s) late</strong> and how many are due in 3 days.</td></tr><tr><td><strong>Payable</strong></td><td><strong>N supplier(s) to pay</strong>.</td></tr><tr><td><strong>Net position</strong></td><td>Receivable minus payable.</td></tr></tbody></table></div><p>Below the cards, <strong>This month</strong> summarises what you collected from customers and paid to suppliers.</p><div class="overflow-x-auto"><table class="mb-6 w-full border-collapse text-[.9rem] [&_td]:border-b [&_td]:border-line [&_td]:px-[.9rem] [&_td]:py-[.8rem] [&_td]:align-top [&_td]:text-muted [&_th]:border-b [&_th]:border-line [&_th]:px-[.9rem] [&_th]:py-[.8rem] [&_th]:align-top [&_th]:text-left [&_th]:text-ink [&_th]:font-semibold [&_tr:last-child_td]:border-b-0"><thead><tr><th scope="col">Table</th><th scope="col">Columns and actions</th></tr></thead><tbody><tr><td><strong>Customers who owe you</strong></td><td><strong>Customer</strong>, <strong>Balance</strong>, <strong>Overdue</strong>. Actions: <strong>Receive</strong> (only when the Customers module is on) and <strong>Statement</strong>. Empty: <strong>No customer owes anything.</strong></td></tr><tr><td><strong>Suppliers you owe</strong></td><td><strong>Supplier</strong>, <strong>Balance</strong>. Actions: <strong>Pay</strong> and <strong>Statement</strong>. Empty: <strong>Nothing owed to suppliers.</strong></td></tr></tbody></table></div><p><strong>Receive</strong> and <strong>Pay</strong> open the same payment windows as <a href="#receive">Customers</a> and <a href="/docs/inventory.html#supplier-pay">Purchasing</a>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Statements and CSV export</h3><ol class="list-decimal"><li>Click <strong>Statement</strong> on a row. The window is titled <strong>&lt;name&gt; &mdash; statement</strong>.</li><li>Set a date range, or click <strong>All time</strong> to reset it.</li><li>Click <strong>CSV</strong> to download <code>statement-&lt;name&gt;.csv</code>.</li></ol><p>The columns are <strong>Date</strong>, <strong>Reference</strong>, <strong>Description</strong>, <strong>Owed</strong> (for a customer) or <strong>Purchased</strong> (for a supplier), <strong>Paid</strong> and <strong>Balance</strong>, starting with an opening-balance row. With nothing in range you see <strong>No entries in this period.</strong></p>
+
+<h2 class="mt-11 mb-[.9rem] scroll-mt-24 text-[1.18rem] tracking-[-.01em]" id="expenses">8. Expenses</h2>
+<p>Expenses records daily shop costs and totals them by category. <strong>Who can do this:</strong> Owner, Admin and Cashier, each after entering the area PIN.</p><div class="mb-7 rounded-md border border-line-hi bg-surface p-5 [&_p]:mb-0 [&_p]:text-ink [&_p+p]:mt-3"><p><strong>Important.</strong> Expenses is one of the protected screens. Each time you open it Diwan asks <strong>Enter the area PIN</strong> and you click <strong>Unlock</strong>. The area PIN is one PIN for the whole installation; the Owner or an Admin can change it in <strong>Settings</strong> &rarr; <strong>Security</strong>. See <a href="/docs/getting-started.html#signin">Getting started</a>.</p></div><p>The top of the screen shows <strong>Expenses in view</strong> (the total), <strong>Expense entries</strong> (the count) and <strong>Spending categories</strong>.</p><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Record an expense</h3><ol class="list-decimal"><li>In <strong>Record an expense</strong>, enter the <strong>Amount</strong>.</li><li>Choose a <strong>Category</strong> from the list, or click <strong>New</strong> and type one in <strong>New category</strong>. A typed category is saved as it is and becomes available next time.</li><li>Check the <strong>Date</strong>. It defaults to today and cannot be in the future.</li><li>Add a <strong>Note</strong> if you like, for example Electricity bill.</li><li>Click <strong>Add expense</strong> (<strong>Adding&hellip;</strong> while it saves).</li></ol><p>The button stays disabled until an amount is typed, and nothing is saved if the category is empty, the amount is zero or less, or the date is empty. After saving, the amount and note clear.</p><div class="mb-7 rounded-md border border-accent-dim bg-glow-soft p-5 [&_p]:mb-0 [&_p]:text-ink [&_p+p]:mt-3"><p><strong>Tip.</strong> There is no way to edit or delete an expense once it is recorded, so check the amount and category before you click <strong>Add expense</strong>.</p></div><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">Filters</h3><ul class="list-disc"><li>Presets: <strong>Today</strong>, <strong>This week</strong>, <strong>This month</strong> (the default).</li><li>A custom date range.</li><li>A category dropdown (<strong>All categories</strong>).</li></ul><h3 class="mt-6 mb-2 text-[1rem] font-semibold text-ink">The list and the breakdown</h3><p>The list shows <strong>Date</strong>, <strong>Category</strong>, <strong>Note</strong> and <strong>Amount</strong>, with a total row. <strong>Spending by category</strong> shows the grand total and, for each category, the number of entries, the amount and a bar sized against the largest category. With nothing in range you see <strong>No expenses in this range.</strong> Your expenses also feed the profit figure on the dashboard; see <a href="/docs/reports.html">Dashboard &amp; reports</a>.</p>
+
+          <div class="mt-14 grid grid-cols-2 gap-4 max-xs:grid-cols-1"><a class="group flex flex-col gap-1 rounded-md border border-line bg-surface px-5 py-4 transition-colors duration-200 ease-diwan hover:border-line-hi" href="/docs/inventory.html"><span class="text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Previous</span><span class="text-[.95rem] font-semibold text-ink">Inventory &amp; purchasing</span></a><a class="group flex flex-col gap-1 rounded-md border border-line bg-surface px-5 py-4 transition-colors duration-200 ease-diwan hover:border-line-hi text-right" href="/docs/staff.html"><span class="text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Next</span><span class="text-[.95rem] font-semibold text-ink">Users, roles, employees &amp; shifts</span></a></div>
+
+          <div class="mt-10 rounded-md border border-line bg-surface p-5 [&_p]:mb-0">
+            <p><strong>Still stuck?</strong> <a href="/contact.html">Contact support</a> &mdash; we reply within one business day (Monday to Saturday, 10:00am&ndash;7:00pm PKT).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-elevated py-14 pb-8">
+    <div class="mx-auto w-full max-w-[1180px] px-[clamp(1.25rem,4vw,2rem)]">
+      <div class="grid gap-10 grid-cols-[1.4fr_1fr_1fr_1.3fr] max-[860px]:grid-cols-2 max-[860px]:gap-8 max-xs:grid-cols-1">
+        <div class="max-[860px]:col-span-2">
+          <a class="mb-[.9rem] inline-flex items-center gap-[.55rem] text-[1.15rem] font-bold tracking-[-.02em]" href="/">
+            <img class="brand__mark" src="/assets/logo-56.png" alt="" width="28" height="28">
+            Diwan
+          </a>
+          <p class="max-w-[34ch] text-[.88rem] leading-[1.7] text-muted">
+            Keyboard-first point of sale for retail, restaurants and pharmacies.
+            Monthly plans, works offline.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Product</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/products.html">Products &amp; Editions</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pricing.html">Pricing</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/features.html">Features</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/restaurant-pos.html">For restaurants</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/retail-pos.html">For retail shops</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/pharmacy-pos.html">For pharmacies</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/support.html">Docs &amp; Support</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/#download">Download</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/blog/introducing-diwan-pos.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Legal</h2>
+          <ul class="flex flex-col gap-[.6rem]">
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/privacy.html">Privacy Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/refund-policy.html">Refund Policy</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/service-delivery.html">Service Delivery</a></li>
+            <li><a class="text-[.88rem] text-muted hover:text-accent" href="/terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 text-[.76rem] font-semibold uppercase tracking-[.08em] text-faint">Contact</h2>
+          <address class="not-italic text-[.88rem] leading-[1.75] text-muted [&_a]:inline">
+            Diwan — operated by Hamza Waheed<br>
+            I-10/2, Islamabad 44000<br>
+            Islamabad Capital Territory, Pakistan<br>
+            <a class="hover:text-accent" href="tel:+923143288112">0314 3288112</a><br>
+            <a class="hover:text-accent" href="mailto:hamzawaheed057@gmail.com">hamzawaheed057@gmail.com</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[.82rem] text-faint">
+        <p>&copy; 2026 Diwan. Operated by Hamza Waheed, sole proprietor.</p>
+        <p><a class="hover:text-accent" href="/contact.html">Contact</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
