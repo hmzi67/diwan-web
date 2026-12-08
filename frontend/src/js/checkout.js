@@ -66,6 +66,8 @@ form.addEventListener('submit', async (e) => {
     gwForm.submit();
   } catch (err) {
     DiwanApi.setStatus(status, err.message, 'error');
+    // 410: online payment is switched off, so retrying cannot help.
+    if (err.status === 410) { form.hidden = true; return; }
     button.disabled = false;
   }
 });
